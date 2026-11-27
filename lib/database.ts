@@ -10,16 +10,13 @@ if (!MONGODB_URI) {
 type MongooseCache = { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
 
 declare global {
-  // eslint-disable-next-line no-var
   var mongoose: MongooseCache | undefined;
 }
-
-let cached: MongooseCache;
 
 if (!global.mongoose) {
   global.mongoose = { conn: null, promise: null };
 }
-cached = global.mongoose;
+const cached = global.mongoose;
 
 async function connectDB() {
   if (cached.conn) {

@@ -9,7 +9,7 @@ const rateLimitStore = new Map<string, number>();
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId } = auth();
+    const { userId } = await auth();
     const body = await request.json();
     const { originalUrl, shortCode: customCode } = body;
 
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     // Rate limiting only for non-authenticated users
     if (!userId) {
-      const clientIP = request.ip || request.headers.get('x-forwarded-for') || 'unknown';
+      const clientIP = request.headers.get('x-forwarded-for') || 'unknown';
       const lastRequest = rateLimitStore.get(clientIP);
       const now = Date.now();
       
@@ -131,7 +131,7 @@ export async function POST(request: NextRequest) {
             lastAccessed: null, // Reset last accessed time
             isActive: true,
           },
-          { new: true } // Return the updated document
+          { returnDocument: 'after' }
         );
         console.log('Anonymous URL updated successfully');
       } else {

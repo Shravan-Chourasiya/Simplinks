@@ -5,7 +5,7 @@ import Url from '@/models/Url';
 
 export async function GET(request: NextRequest) {
   try {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     if (!userId) {
       return NextResponse.json(
@@ -17,7 +17,8 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');
-    const sortBy = searchParams.get('sortBy') || 'createdAt';
+    const requestedSortBy = searchParams.get('sortBy');
+    const sortBy = requestedSortBy === 'clickCount' ? 'clickCount' : 'createdAt';
     const sortOrder = searchParams.get('sortOrder') || 'desc';
     const search = searchParams.get('search') || '';
 
@@ -33,24 +34,28 @@ export async function GET(request: NextRequest) {
     await connectDB();
 
     // Build query
-    const query: any = { userId, isActive: true };
-    
-    if (search) {
-      query.$or = [
-        { originalUrl: { $regex: search, $options: 'i' } },
-        { shortCode: { $regex: search, $options: 'i' } },
-      ];
-    }
+    const query = {
+      userId,
+      isActive: true,
+      ...(search
+        ? {
+            $or: [
+              { originalUrl: { $regex: search, $options: 'i' } },
+              { shortCode: { $regex: search, $options: 'i' } },
+            ],
+          }
+        : {}),
+    };
 
     // Build sort object
-    const sort: any = {};
+    const sort: Record<string, 1 | -1> = {};
     sort[sortBy] = sortOrder === 'asc' ? 1 : -1;
 
     // Calculate skip value for pagination
     const skip = (page - 1) * limit;
 
     // Execute queries
-    const [urls, total] = await Promise.all([
+    const [urls, total, [analytics]] = await Promise.all([
       Url.find(query)
         .sort(sort)
         .skip(skip)
@@ -58,10 +63,46 @@ export async function GET(request: NextRequest) {
         .select('originalUrl shortCode clickCount createdAt lastAccessed')
         .lean(),
       Url.countDocuments(query),
+      Url.aggregate<{
+        summary: { totalLinks: number; totalClicks: number }[];
+        topLink: { originalUrl: string; shortCode: string; clickCount: number }[];
+      }>([
+        { $match: { userId, isActive: true } },
+        {
+          $facet: {
+            summary: [
+              {
+                $group: {
+                  _id: null,
+                  totalLinks: { $sum: 1 },
+                  totalClicks: { $sum: { $ifNull: ['$clickCount', 0] } },
+                },
+              },
+            ],
+            topLink: [
+              { $sort: { clickCount: -1, createdAt: -1 } },
+              { $limit: 1 },
+              {
+                $project: {
+                  _id: 0,
+                  originalUrl: 1,
+                  shortCode: 1,
+                  clickCount: 1,
+                },
+              },
+            ],
+          },
+        },
+      ]),
     ]);
 
     return NextResponse.json({
       urls,
+      stats: {
+        totalLinks: analytics?.summary[0]?.totalLinks ?? 0,
+        totalClicks: analytics?.summary[0]?.totalClicks ?? 0,
+        topLink: analytics?.topLink[0] ?? null,
+      },
       total,
       page,
       limit,

@@ -5,11 +5,11 @@ import Url from '@/models/Url';
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { userId } = auth();
-    const { id } = params;
+    const { userId } = await auth();
+    const { id } = await params;
 
     if (!userId) {
       return NextResponse.json(
