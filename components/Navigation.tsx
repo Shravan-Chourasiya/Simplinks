@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, X, Sun, Moon, Link as LinkIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTheme } from './ThemeProvider';
+import GoogleSignInButton from './GoogleSignInButton';
 
 export default function Navigation() {
   const { isSignedIn } = useUser();
@@ -53,19 +54,16 @@ export default function Navigation() {
               {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
             </button>
             {isSignedIn ? (
-              <UserButton 
-                afterSignOutUrl="/"
-                // signOutCallback={() => {
-                //   // Force a page reload after sign out
-                //   window.location.href = '/';
-                // }}
-              />
+              <UserButton />
             ) : (
-              <SignInButton mode="modal">
-                <button className="btn-primary">
-                  Sign In
-                </button>
-              </SignInButton>
+              <>
+                <SignInButton mode="modal">
+                  <button className="btn-primary">
+                    Sign In
+                  </button>
+                </SignInButton>
+                <GoogleSignInButton />
+              </>
             )}
           </div>
 
@@ -126,19 +124,16 @@ export default function Navigation() {
               </div>
               <div className="px-3 py-2">
                 {isSignedIn ? (
-                  <UserButton 
-                    afterSignOutUrl="/"
-                    // signOutCallback={() => {
-                    //   // Force a page reload after sign out
-                    //   window.location.href = '/';
-                    // }}
-                  />
+                  <UserButton />
                 ) : (
-                  <SignInButton mode="modal">
-                    <button className="btn-primary w-full">
-                      Sign In
-                    </button>
-                  </SignInButton>
+                  <div className="space-y-2">
+                    <SignInButton mode="modal">
+                      <button className="btn-primary w-full">
+                        Sign In
+                      </button>
+                    </SignInButton>
+                    <GoogleSignInButton />
+                  </div>
                 )}
               </div>
             </div>

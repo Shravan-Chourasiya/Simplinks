@@ -31,7 +31,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      afterSignOutUrl="/"
+      appearance={{
+        variables: {
+          colorPrimary: '#4b5320',
+          colorBackground: '#fffdf7',
+        },
+      }}
+    >
       <html lang="en">
         <body className={inter.className}>
           <ThemeProvider>
@@ -41,13 +49,13 @@ export default function RootLayout({
               toastOptions={{
                 duration: 4000,
                 style: {
-                  background: '#363636',
-                  color: '#fff',
+                  background: '#252722',
+                  color: '#fffdf7',
                 },
                 success: {
                   duration: 3000,
                   iconTheme: {
-                    primary: '#10B981',
+                    primary: '#6c7a49',
                     secondary: '#fff',
                   },
                 },

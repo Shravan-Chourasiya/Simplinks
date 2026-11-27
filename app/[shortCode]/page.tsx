@@ -3,13 +3,13 @@ import connectDB from '@/lib/database';
 import Url from '@/models/Url';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     shortCode: string;
-  };
+  }>;
 }
 
 export default async function ShortCodePage({ params }: PageProps) {
-  const { shortCode } = params;
+  const { shortCode } = await params;
 
   try {
     console.log(`Looking for short code: ${shortCode}`);

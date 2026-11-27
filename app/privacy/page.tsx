@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           
           <div className="prose prose-secondary max-w-none">
             <p className="text-secondary-600 dark:text-gray-300 mb-6">
-              <strong>Last updated:</strong> December 2024
+              <strong>Last updated:</strong> November 2026
             </p>
 
             <section className="mb-8">
@@ -35,8 +35,8 @@ export default function PrivacyPage() {
               <h3 className="text-lg font-semibold text-secondary-900 dark:text-white mb-2">Usage Information:</h3>
               <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-1">
                 <li>URLs you shorten and their associated short codes</li>
-                <li>Click counts and analytics data</li>
-                <li>IP addresses and browser information</li>
+                <li>Per-link click totals and last-accessed timestamps</li>
+                <li>Client IP addresses may be processed transiently to rate-limit anonymous link creation; they are not stored as link analytics</li>
                 <li>Usage patterns and service interactions</li>
               </ul>
             </section>

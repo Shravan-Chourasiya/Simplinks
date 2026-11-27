@@ -1,7 +1,7 @@
 import { Link } from 'lucide-react';
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+export const runtime = 'nodejs';
 
 export const size = {
   width: 32,
@@ -15,13 +15,13 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: '#0ea5e9', // primary-600
+          background: '#4b5320',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'white',
+          color: '#fffdf7',
           borderRadius: '8px'
         }}
       >

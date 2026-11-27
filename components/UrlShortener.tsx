@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { Link, Copy, ExternalLink, Check } from 'lucide-react';
 import { toast } from 'react-hot-toast';
@@ -20,14 +20,6 @@ export default function UrlShortener() {
   const [isLoading, setIsLoading] = useState(false);
   const [shortenedUrl, setShortenedUrl] = useState<ShortenedUrl | null>(null);
   const [copied, setCopied] = useState(false);
-  const [origin, setOrigin] = useState('');
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setOrigin(window.location.origin);
-    }
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -57,7 +49,7 @@ export default function UrlShortener() {
       setShortenedUrl({
         originalUrl: validatedUrl.url,
         shortCode: data.shortCode,
-        shortUrl: `${origin}/${data.shortCode}`,
+        shortUrl: `${window.location.origin}/${data.shortCode}`,
       });
       
       setUrl('');

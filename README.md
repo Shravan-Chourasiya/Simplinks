@@ -6,7 +6,7 @@ A modern, full-featured URL shortening web application built with Next.js, Mongo
 
 ### Core Functionality
 - **URL Shortening**: Create short, memorable links from long URLs
-- **Real-time Analytics**: Track clicks and performance metrics
+- **Account Analytics**: Registered users can see link totals, total clicks, their top link, per-link clicks, and last-clicked times
 - **User Authentication**: Secure sign-up/login with Clerk
 - **URL Management**: View, search, and delete your shortened URLs
 - **Rate Limiting**: Protection against abuse for non-authenticated users
@@ -27,9 +27,9 @@ A modern, full-featured URL shortening web application built with Next.js, Mongo
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: Next.js 14, React 18, TypeScript
-- **Styling**: Tailwind CSS
-- **Authentication**: Clerk
+- **Frontend**: Next.js 16, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
+- **Authentication**: Clerk with Google OAuth
 - **Database**: MongoDB Atlas with Mongoose ODM
 - **Icons**: Lucide React
 - **Notifications**: React Hot Toast
@@ -38,7 +38,7 @@ A modern, full-featured URL shortening web application built with Next.js, Mongo
 ## 📋 Prerequisites
 
 Before you begin, ensure you have the following installed:
-- Node.js 18+ 
+- Node.js 20.19+
 - npm or yarn
 - MongoDB Atlas account
 - Clerk account
@@ -68,6 +68,7 @@ Create a `.env.local` file in the root directory:
 # Clerk Authentication
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key_here
 CLERK_SECRET_KEY=your_clerk_secret_key_here
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
 
 # MongoDB Atlas
 MONGODB_URI=your_mongodb_atlas_connection_string_here
@@ -76,12 +77,14 @@ MONGODB_URI=your_mongodb_atlas_connection_string_here
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-### 4. Configure Clerk
+### 4. Configure Clerk and Google sign-in
 
 1. Go to [Clerk Dashboard](https://dashboard.clerk.com/)
 2. Create a new application
 3. Copy your publishable key and secret key
-4. Add `http://localhost:3000` to your allowed origins
+4. In **SSO connections**, add Google and enable it for sign-up and sign-in. Development instances can use Clerk's shared credentials.
+5. For production, configure your own Google OAuth client credentials in the Clerk Dashboard and set the authorized redirect URI provided by Clerk in Google Cloud Console.
+6. Add your local and production app domains to the appropriate allowed origins in Clerk and Google.
 
 ### 5. Configure MongoDB Atlas
 
@@ -123,7 +126,7 @@ shotlinks-url-shortener/
 │   └── utils.ts           # Helper functions
 ├── models/                # Database models
 │   └── Url.ts             # URL model schema
-├── middleware.ts          # Clerk middleware
+├── proxy.ts               # Clerk route protection
 ├── next.config.js         # Next.js configuration
 ├── tailwind.config.js     # Tailwind CSS configuration
 ├── tsconfig.json          # TypeScript configuration
@@ -154,6 +157,8 @@ interface Url {
 - `GET /api/urls/redirect/[shortCode]` - Redirect to original URL
 - `GET /api/urls/history` - Get user's URL history (authenticated)
 - `DELETE /api/urls/[id]` - Delete a URL (authenticated)
+
+The authenticated history response also includes aggregate metrics computed from that user's active URLs. Click counts and last-accessed timestamps are stored on each URL record; individual visitor IP, device, and location data are not stored.
 
 ## 🚀 Deployment
 
@@ -193,7 +198,7 @@ The application is fully responsive and optimized for:
 
 ### Styling
 
-The application uses Tailwind CSS with a custom color scheme. You can modify the colors in `tailwind.config.js`:
+The application uses a Tailwind CSS palette of commando green (`#4b5320`), warm cream (`#fbf8ef`), and charcoal (`#171914`). Adjust the coordinated shades in `tailwind.config.js`:
 
 ```javascript
 theme: {

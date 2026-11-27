@@ -5,13 +5,13 @@ import { Zap, Shield, BarChart3, Users, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 
 interface PageProps {
-  searchParams: {
+  searchParams: Promise<{
     error?: string;
-  };
+  }>;
 }
 
-export default function HomePage({ searchParams }: PageProps) {
-  const { error } = searchParams;
+export default async function HomePage({ searchParams }: PageProps) {
+  const { error } = await searchParams;
 
   const getErrorMessage = (errorType: string) => {
     switch (errorType) {
@@ -110,7 +110,7 @@ export default function HomePage({ searchParams }: PageProps) {
                 Analytics
               </h3>
               <p className="text-secondary-600 dark:text-gray-300">
-                Track clicks and performance with detailed analytics
+                See link totals, total clicks, top-performing links, and click activity
               </p>
             </div>
 

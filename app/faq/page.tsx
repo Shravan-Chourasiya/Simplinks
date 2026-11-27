@@ -34,7 +34,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: "Can I track clicks on my shortened URLs?",
-    answer: "Yes! When you're signed in, you can view detailed analytics for all your shortened URLs, including click counts, creation dates, and last accessed times."
+    answer: "Yes! When you're signed in, your history shows total active links, total clicks, your most-clicked link, per-link click counts, creation dates, and last-clicked times."
   },
   {
     question: "Are there any rate limits?",

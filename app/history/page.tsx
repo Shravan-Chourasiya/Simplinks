@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Navigation from '@/components/Navigation';
@@ -18,10 +18,25 @@ interface UrlRecord {
   lastAccessed?: string;
 }
 
+interface AccountStats {
+  totalLinks: number;
+  totalClicks: number;
+  topLink: {
+    originalUrl: string;
+    shortCode: string;
+    clickCount: number;
+  } | null;
+}
+
 export default function HistoryPage() {
   const { isSignedIn, isLoaded } = useUser();
   const router = useRouter();
   const [urls, setUrls] = useState<UrlRecord[]>([]);
+  const [stats, setStats] = useState<AccountStats>({
+    totalLinks: 0,
+    totalClicks: 0,
+    topLink: null,
+  });
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState<'createdAt' | 'clickCount'>('createdAt');
@@ -38,13 +53,7 @@ export default function HistoryPage() {
     }
   }, [isLoaded, isSignedIn, router]);
 
-  useEffect(() => {
-    if (isSignedIn) {
-      fetchUrls();
-    }
-  }, [isSignedIn, currentPage, sortBy, sortOrder, searchTerm]);
-
-  const fetchUrls = async () => {
+  const fetchUrls = useCallback(async () => {
     try {
       setLoading(true);
       const params = new URLSearchParams({
@@ -63,6 +72,7 @@ export default function HistoryPage() {
       }
 
       setUrls(data.urls);
+      setStats(data.stats);
       setTotalPages(Math.ceil(data.total / itemsPerPage));
     } catch (error) {
       toast.error('Failed to load URLs');
@@ -70,7 +80,13 @@ export default function HistoryPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, itemsPerPage, searchTerm, sortBy, sortOrder]);
+
+  useEffect(() => {
+    if (isSignedIn) {
+      void fetchUrls();
+    }
+  }, [isSignedIn, fetchUrls]);
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this URL?')) return;
@@ -86,8 +102,9 @@ export default function HistoryPage() {
       }
 
       setUrls(urls.filter(url => url._id !== id));
+      await fetchUrls();
       toast.success('URL deleted successfully');
-    } catch (error) {
+    } catch {
       toast.error('Failed to delete URL');
     } finally {
       setDeletingId(null);
@@ -136,6 +153,27 @@ export default function HistoryPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-secondary-900 dark:text-white mb-2">URL History</h1>
           <p className="text-secondary-600 dark:text-gray-300">Manage and track your shortened URLs</p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3 mb-6">
+          <div className="card">
+            <p className="text-sm text-secondary-600 dark:text-gray-300">Active links</p>
+            <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalLinks}</p>
+          </div>
+          <div className="card">
+            <p className="text-sm text-secondary-600 dark:text-gray-300">Total clicks</p>
+            <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalClicks}</p>
+          </div>
+          <div className="card">
+            <p className="text-sm text-secondary-600 dark:text-gray-300">Top link</p>
+            {stats.topLink ? (
+              <p className="mt-2 text-sm font-medium text-secondary-900 dark:text-white">
+                /{stats.topLink.shortCode} · {stats.topLink.clickCount} clicks
+              </p>
+            ) : (
+              <p className="mt-2 text-sm text-secondary-500 dark:text-gray-400">No links yet</p>
+            )}
+          </div>
         </div>
 
         {/* Search and Filters */}
@@ -199,6 +237,7 @@ export default function HistoryPage() {
                       <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300">Short URL</th>
                       <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300">Clicks</th>
                       <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300">Created</th>
+                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300">Last clicked</th>
                       <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300">Actions</th>
                     </tr>
                   </thead>
@@ -242,6 +281,11 @@ export default function HistoryPage() {
                         <td className="py-3 px-4">
                           <span className="text-secondary-600 dark:text-gray-300 text-sm">
                             {formatDate(url.createdAt)}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className="text-secondary-600 dark:text-gray-300 text-sm">
+                            {url.lastAccessed ? formatDate(url.lastAccessed) : 'Never'}
                           </span>
                         </td>
                         <td className="py-3 px-4">

@@ -15,6 +15,7 @@ yarn-error.log*
 dist/
 build/
 .next/
+*.tsbuildinfo
 out/
 
 # IDE and editor files
