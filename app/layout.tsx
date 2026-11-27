@@ -2,26 +2,25 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { ClerkProvider } from '@clerk/nextjs'
-import { Toaster } from 'react-hot-toast'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import ToastNotifications from '@/components/ToastNotifications'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'ShotLinks - URL Shortener',
-  description: 'Create short, memorable links with ShotLinks. Fast, reliable, and secure URL shortening service.',
-  keywords: 'URL shortener, link shortener, short links, ShotLinks',
-  authors: [{ name: 'ShotLinks Team' }],
+  title: 'Linkora - URL Shortener',
+  description: 'Create short, memorable links with Linkora. Fast, reliable, and secure URL shortening service.',
+  keywords: 'URL shortener, link shortener, short links, Linkora',
+  authors: [{ name: 'Linkora Team' }],
   openGraph: {
-    title: 'ShotLinks - URL Shortener',
-    description: 'Create short, memorable links with ShotLinks',
+    title: 'Linkora - URL Shortener',
+    description: 'Create short, memorable links with Linkora',
     type: 'website',
-    url: 'https://shotlinks.com',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ShotLinks - URL Shortener',
-    description: 'Create short, memorable links with ShotLinks',
+    title: 'Linkora - URL Shortener',
+    description: 'Create short, memorable links with Linkora',
   },
 }
 
@@ -35,8 +34,8 @@ export default function RootLayout({
       afterSignOutUrl="/"
       appearance={{
         variables: {
-          colorPrimary: '#4b5320',
-          colorBackground: '#fffdf7',
+          colorPrimary: 'var(--brand-color)',
+          colorBackground: 'var(--surface-color)',
         },
       }}
     >
@@ -44,30 +43,7 @@ export default function RootLayout({
         <body className={inter.className}>
           <ThemeProvider>
             {children}
-            <Toaster
-              position="top-right"
-              toastOptions={{
-                duration: 4000,
-                style: {
-                  background: '#252722',
-                  color: '#fffdf7',
-                },
-                success: {
-                  duration: 3000,
-                  iconTheme: {
-                    primary: '#6c7a49',
-                    secondary: '#fff',
-                  },
-                },
-                error: {
-                  duration: 5000,
-                  iconTheme: {
-                    primary: '#EF4444',
-                    secondary: '#fff',
-                  },
-                },
-              }}
-            />
+            <ToastNotifications />
           </ThemeProvider>
         </body>
       </html>
