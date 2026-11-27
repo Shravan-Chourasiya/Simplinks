@@ -2,43 +2,174 @@
 @config "../tailwind.config.js";
 
 :root {
-  --foreground-rgb: 24, 26, 21;
-  --background-start-rgb: 251, 248, 239;
-  --background-end-rgb: 242, 238, 223;
+  color-scheme: light;
+  --foreground-color: #1d1d18;
+  --surface-color: #fffcf5;
+  --border-color: #ddd3c0;
+  --brand-color: #4b5320;
+  --accent-color: #c65d32;
+  --color-cream: 243 235 221;
+  --color-ink: 29 29 24;
+  --color-white: 255 252 245;
+  --color-primary-50: 245 245 237;
+  --color-primary-100: 231 233 218;
+  --color-primary-200: 210 214 185;
+  --color-primary-300: 182 190 139;
+  --color-primary-400: 146 157 97;
+  --color-primary-500: 109 124 59;
+  --color-primary-600: 75 83 32;
+  --color-primary-700: 62 70 27;
+  --color-primary-800: 48 55 25;
+  --color-primary-900: 36 42 21;
+  --color-secondary-50: 243 235 221;
+  --color-secondary-100: 234 226 210;
+  --color-secondary-200: 221 211 192;
+  --color-secondary-300: 201 190 168;
+  --color-secondary-400: 169 159 136;
+  --color-secondary-500: 129 122 104;
+  --color-secondary-600: 98 94 81;
+  --color-secondary-700: 70 68 60;
+  --color-secondary-800: 43 42 37;
+  --color-secondary-900: 29 29 24;
+  --color-gray-50: 250 248 242;
+  --color-gray-100: 241 237 226;
+  --color-gray-200: 224 218 203;
+  --color-gray-300: 202 195 177;
+  --color-gray-400: 170 163 145;
+  --color-gray-500: 133 127 111;
+  --color-gray-600: 101 97 84;
+  --color-gray-700: 75 73 64;
+  --color-gray-800: 49 48 41;
+  --color-gray-900: 29 29 24;
+  --color-gray-950: 23 26 18;
+  --color-accent-50: 249 239 231;
+  --color-accent-100: 243 222 207;
+  --color-accent-200: 233 195 171;
+  --color-accent-300: 218 151 115;
+  --color-accent-400: 198 93 50;
+  --color-accent-500: 183 79 41;
+  --color-accent-600: 160 66 35;
+  --color-accent-700: 127 54 32;
+  --color-accent-800: 95 43 29;
+  --color-accent-900: 67 34 25;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 251, 248, 239;
-    --background-start-rgb: 23, 25, 20;
-    --background-end-rgb: 11, 12, 10;
-  }
+:root.dark {
+  color-scheme: dark;
+  --foreground-color: #f3ebdd;
+  --surface-color: #22271b;
+  --border-color: #414938;
+  --brand-color: #87945a;
+  --accent-color: #e07a45;
+  --color-cream: 243 235 221;
+  --color-ink: 29 29 24;
+  --color-white: 243 235 221;
+  --color-primary-50: 23 26 18;
+  --color-primary-100: 34 39 27;
+  --color-primary-200: 43 49 34;
+  --color-primary-300: 101 113 68;
+  --color-primary-400: 135 148 90;
+  --color-primary-500: 135 148 90;
+  --color-primary-600: 135 148 90;
+  --color-primary-700: 113 128 78;
+  --color-primary-800: 82 96 56;
+  --color-primary-900: 58 67 42;
+  --color-secondary-50: 23 26 18;
+  --color-secondary-100: 34 39 27;
+  --color-secondary-200: 43 49 34;
+  --color-secondary-300: 65 73 56;
+  --color-secondary-400: 120 128 105;
+  --color-secondary-500: 149 153 137;
+  --color-secondary-600: 184 187 170;
+  --color-secondary-700: 184 187 170;
+  --color-secondary-800: 230 224 207;
+  --color-secondary-900: 243 235 221;
+  --color-gray-50: 243 235 221;
+  --color-gray-100: 230 224 207;
+  --color-gray-200: 201 199 185;
+  --color-gray-300: 184 187 170;
+  --color-gray-400: 184 187 170;
+  --color-gray-500: 149 153 137;
+  --color-gray-600: 116 121 103;
+  --color-gray-700: 43 49 34;
+  --color-gray-800: 34 39 27;
+  --color-gray-900: 23 26 18;
+  --color-gray-950: 23 26 18;
+  --color-accent-50: 67 34 25;
+  --color-accent-100: 95 43 29;
+  --color-accent-200: 127 54 32;
+  --color-accent-300: 160 66 35;
+  --color-accent-400: 224 122 69;
+  --color-accent-500: 224 122 69;
+  --color-accent-600: 224 122 69;
+  --color-accent-700: 235 151 104;
+  --color-accent-800: 243 182 143;
+  --color-accent-900: 249 211 184;
 }
 
 body {
-  @apply bg-secondary-50 dark:bg-gray-900;
-  color: rgb(var(--foreground-rgb));
+  @apply bg-secondary-50 dark:bg-gray-950;
+  color: var(--foreground-color);
   font-family: 'Inter', sans-serif;
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-secondary-50 dark:focus-visible:ring-offset-gray-900;
+    @apply dark:bg-primary-400 dark:hover:bg-primary-300 dark:text-gray-950;
   }
   
   .btn-secondary {
-    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-200;
+    @apply border border-secondary-300 bg-secondary-100 hover:border-accent-500 hover:bg-accent-50 text-secondary-700 hover:text-accent-700 font-medium py-2 px-4 rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-secondary-50 dark:border-gray-600 dark:bg-gray-800 dark:hover:border-accent-500 dark:hover:bg-accent-50/20 dark:text-gray-200 dark:hover:text-accent-400 dark:focus-visible:ring-offset-gray-900;
+  }
+
+  .btn-accent {
+    @apply border-accent-400 bg-accent-100 text-accent-700 hover:border-accent-500 hover:bg-accent-200 dark:border-accent-400 dark:bg-accent-50/20 dark:text-accent-400 dark:hover:bg-accent-50/30 dark:hover:text-accent-700;
   }
   
   .input-field {
-    @apply w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 text-secondary-900 dark:bg-gray-800 dark:border-gray-600 dark:text-white;
+    @apply w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-secondary-50 focus:border-transparent transition-all duration-200 text-secondary-900 dark:bg-gray-800 dark:border-gray-600 dark:text-white dark:focus-visible:ring-offset-gray-900;
   }
   
   .card {
     @apply bg-white rounded-xl shadow-lg border border-secondary-200 p-6 dark:bg-gray-800 dark:border-gray-700;
   }
+
+  .stat-card {
+    @apply bg-secondary-50 border-secondary-200 border-t-2 border-t-accent-500 dark:bg-gray-800 dark:border-gray-700 dark:border-t-accent-500;
+  }
   
   .gradient-bg {
-    @apply bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800;
+    @apply bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-950 dark:to-gray-900;
   }
-} 
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-secondary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .card {
+    transition: transform 260ms ease, box-shadow 260ms ease, background-color 260ms ease, border-color 260ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+    box-shadow: 0 16px 36px rgb(var(--color-ink) / 0.12), 0 4px 16px rgb(var(--color-accent-500) / 0.12);
+  }
+
+  .feature-icon {
+    transition: transform 260ms ease;
+  }
+
+  .feature-icon:hover {
+    transform: translateY(-4px) rotate(5deg) scale(1.05);
+  }
+}

@@ -5,7 +5,7 @@ import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { Search, Copy, ExternalLink, Trash2, Calendar, BarChart3, ArrowUpDown } from 'lucide-react';
+import { Search, Copy, ExternalLink, Trash2, Calendar, BarChart3, ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { formatDate, truncateText, copyToClipboard } from '@/lib/utils';
 
@@ -156,18 +156,18 @@ export default function HistoryPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3 mb-6">
-          <div className="card">
+          <div className="card stat-card">
             <p className="text-sm text-secondary-600 dark:text-gray-300">Active links</p>
             <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalLinks}</p>
           </div>
-          <div className="card">
+          <div className="card stat-card">
             <p className="text-sm text-secondary-600 dark:text-gray-300">Total clicks</p>
             <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalClicks}</p>
           </div>
-          <div className="card">
+          <div className="card stat-card">
             <p className="text-sm text-secondary-600 dark:text-gray-300">Top link</p>
             {stats.topLink ? (
-              <p className="mt-2 text-sm font-medium text-secondary-900 dark:text-white">
+              <p className="mt-2 text-sm font-medium text-accent-400">
                 /{stats.topLink.shortCode} · {stats.topLink.clickCount} clicks
               </p>
             ) : (
@@ -193,7 +193,7 @@ export default function HistoryPage() {
               <button
                 onClick={() => handleSort('createdAt')}
                 className={`btn-secondary flex items-center space-x-2 ${
-                  sortBy === 'createdAt' ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300' : ''
+                  sortBy === 'createdAt' ? '!bg-accent-100 !text-accent-700 dark:!bg-accent-50/20 dark:!text-accent-300' : ''
                 }`}
               >
                 <Calendar size={16} />
@@ -203,7 +203,7 @@ export default function HistoryPage() {
               <button
                 onClick={() => handleSort('clickCount')}
                 className={`btn-secondary flex items-center space-x-2 ${
-                  sortBy === 'clickCount' ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300' : ''
+                  sortBy === 'clickCount' ? '!bg-accent-100 !text-accent-700 dark:!bg-accent-50/20 dark:!text-accent-300' : ''
                 }`}
               >
                 <BarChart3 size={16} />
@@ -252,6 +252,7 @@ export default function HistoryPage() {
                               rel="noopener noreferrer"
                               className="text-primary-600 dark:text-primary-400 hover:underline"
                               title={url.originalUrl}
+                              aria-label={`Open original URL for ${url.shortCode}`}
                             >
                               <ExternalLink size={16} />
                             </a>
@@ -267,6 +268,7 @@ export default function HistoryPage() {
                             </span>
                             <button
                               onClick={() => handleCopy(url.shortCode)}
+                              aria-label={`Copy short link ${url.shortCode}`}
                               className="text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                             >
                               <Copy size={16} />
@@ -292,7 +294,8 @@ export default function HistoryPage() {
                           <button
                             onClick={() => handleDelete(url._id)}
                             disabled={deletingId === url._id}
-                            className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 transition-colors disabled:opacity-50"
+                            aria-label={`Delete ${url.shortCode}`}
+                            className="text-accent-600 hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300 transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 rounded"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -311,6 +314,7 @@ export default function HistoryPage() {
                     disabled={currentPage === 1}
                     className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                   >
+                    <ChevronLeft size={16} aria-hidden="true" />
                     Previous
                   </button>
                   <span className="text-secondary-600 dark:text-gray-300">
@@ -322,6 +326,7 @@ export default function HistoryPage() {
                     className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Next
+                    <ChevronRight size={16} aria-hidden="true" />
                   </button>
                 </div>
               )}

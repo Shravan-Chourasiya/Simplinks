@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import UrlShortener from '@/components/UrlShortener';
 import Footer from '@/components/Footer';
-import { Zap, Shield, BarChart3, Users, AlertCircle } from 'lucide-react';
+import { Zap, Shield, BarChart3, Users, AlertCircle, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 interface PageProps {
@@ -31,12 +31,12 @@ export default async function HomePage({ searchParams }: PageProps) {
       {/* Error Message */}
       {error && (
         <div className="max-w-4xl mx-auto px-4 pt-6">
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
+          <div className="bg-accent-50 dark:bg-accent-50/20 border border-accent-200 dark:border-accent-800 rounded-lg p-4 mb-6">
             <div className="flex items-center">
-              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mr-3" />
+              <AlertCircle className="w-5 h-5 text-accent-600 dark:text-accent-400 mr-3" />
               <div>
-                <h3 className="text-sm font-medium text-red-800 dark:text-red-200">Error</h3>
-                <p className="text-sm text-red-700 dark:text-red-300 mt-1">
+                <h3 className="text-sm font-medium text-accent-800 dark:text-accent-400">Error</h3>
+                <p className="text-sm text-accent-700 dark:text-accent-400 mt-1">
                   {getErrorMessage(error)}
                 </p>
               </div>
@@ -46,13 +46,13 @@ export default async function HomePage({ searchParams }: PageProps) {
       )}
       
       {/* Hero Section */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 motion-safe:animate-fade-in">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-secondary-900 dark:text-white mb-6">
-            Shorten URLs with{' '}
-            <span className="text-primary-600 dark:text-primary-400">ShotLinks</span>
+          <h1 className="text-4xl md:text-6xl font-bold text-secondary-900 dark:text-white mb-6 motion-safe:animate-slide-up">
+            <span className="text-accent-400">Shorten URLs</span>{' '}with{' '}
+            <span className="text-primary-600 dark:text-primary-400">Linkora</span>
           </h1>
-          <p className="text-xl text-secondary-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl text-secondary-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto motion-safe:animate-slide-up" style={{ animationDelay: '100ms' }}>
             Create short, memorable links that are easy to share. 
             Fast, reliable, and secure URL shortening service.
           </p>
@@ -63,11 +63,11 @@ export default async function HomePage({ searchParams }: PageProps) {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4 bg-white dark:bg-gray-800">
+      <section className="py-20 px-4 bg-white dark:bg-gray-800 motion-safe:animate-fade-in">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 dark:text-white mb-4">
-              Why Choose ShotLinks?
+              Why Choose Linkora?
             </h2>
             <p className="text-lg text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
               Powerful features to make your links work harder for you
@@ -76,8 +76,8 @@ export default async function HomePage({ searchParams }: PageProps) {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Feature 1 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="text-center motion-safe:animate-slide-up" style={{ animationDelay: '100ms' }}>
+              <div className="feature-icon w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="w-8 h-8 text-primary-600 dark:text-primary-400" />
               </div>
               <h3 className="text-xl font-semibold text-secondary-900 dark:text-white mb-2">
@@ -89,8 +89,8 @@ export default async function HomePage({ searchParams }: PageProps) {
             </div>
 
             {/* Feature 2 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="text-center motion-safe:animate-slide-up" style={{ animationDelay: '180ms' }}>
+              <div className="feature-icon w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-8 h-8 text-primary-600 dark:text-primary-400" />
               </div>
               <h3 className="text-xl font-semibold text-secondary-900 dark:text-white mb-2">
@@ -102,9 +102,9 @@ export default async function HomePage({ searchParams }: PageProps) {
             </div>
 
             {/* Feature 3 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                <BarChart3 className="w-8 h-8 text-primary-600 dark:text-primary-400" />
+            <div className="text-center motion-safe:animate-slide-up" style={{ animationDelay: '260ms' }}>
+              <div className="feature-icon w-16 h-16 bg-accent-100 dark:bg-accent-50/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <BarChart3 className="w-8 h-8 text-accent-400" />
               </div>
               <h3 className="text-xl font-semibold text-secondary-900 dark:text-white mb-2">
                 Analytics
@@ -115,8 +115,8 @@ export default async function HomePage({ searchParams }: PageProps) {
             </div>
 
             {/* Feature 4 */}
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="text-center motion-safe:animate-slide-up" style={{ animationDelay: '340ms' }}>
+              <div className="feature-icon w-16 h-16 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-primary-600 dark:text-primary-400" />
               </div>
               <h3 className="text-xl font-semibold text-secondary-900 dark:text-white mb-2">
@@ -137,19 +137,21 @@ export default async function HomePage({ searchParams }: PageProps) {
             Ready to Get Started?
           </h2>
           <p className="text-lg text-secondary-600 dark:text-gray-300 mb-8">
-            Join thousands of users who trust ShotLinks for their URL shortening needs
+            Join thousands of users who trust Linkora for their URL shortening needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/about"
-              className="btn-primary inline-flex items-center justify-center"
+              className="btn-primary inline-flex items-center justify-center gap-2"
             >
+              <ArrowRight size={16} aria-hidden="true" />
               Learn More
             </Link>
             <Link
               href="/faq"
-              className="btn-secondary inline-flex items-center justify-center"
+              className="btn-secondary btn-accent inline-flex items-center justify-center gap-2"
             >
+              <ArrowRight size={16} aria-hidden="true" />
               View FAQ
             </Link>
           </div>

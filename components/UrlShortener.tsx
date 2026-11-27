@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useUser } from '@clerk/nextjs';
-import { Link, Copy, ExternalLink, Check } from 'lucide-react';
+import { Link, Copy, ExternalLink, Check, Lightbulb } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { urlSchema } from '@/lib/utils';
 import { copyToClipboard } from '@/lib/utils';
@@ -85,7 +85,7 @@ export default function UrlShortener() {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto motion-safe:animate-slide-up" style={{ animationDelay: '180ms' }}>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label htmlFor="url" className="block text-sm font-medium text-secondary-700 dark:text-gray-300 mb-2">
@@ -140,8 +140,9 @@ export default function UrlShortener() {
 
         {!isSignedIn && (
           <div className="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-4">
-            <p className="text-sm text-primary-700 dark:text-primary-300">
-              💡 <strong>Sign in</strong> to save your shortened URLs and access your history!
+            <p className="flex items-center gap-2 text-sm text-primary-700 dark:text-primary-300">
+              <Lightbulb size={18} className="shrink-0 text-accent-400" aria-hidden="true" />
+              <span><strong>Sign in</strong> to save your shortened URLs and access your history!</span>
             </p>
           </div>
         )}
@@ -150,7 +151,7 @@ export default function UrlShortener() {
       {/* Shortened URL Preview */}
       {shortenedUrl && (
         <div className="mt-8 animate-slide-up">
-          <div className="card">
+          <div className="card border-l-4 border-l-accent-500">
             <h3 className="text-lg font-semibold text-secondary-900 dark:text-white mb-4">
               Your shortened URL
             </h3>
@@ -179,6 +180,7 @@ export default function UrlShortener() {
                     onClick={handleCopy}
                     className="p-2 text-secondary-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                     title="Copy URL"
+                    aria-label="Copy shortened URL"
                   >
                     {copied ? <Check size={16} /> : <Copy size={16} />}
                   </button>
@@ -196,7 +198,7 @@ export default function UrlShortener() {
                 </button>
                 <button
                   onClick={handleCopy}
-                  className="btn-secondary flex items-center space-x-2"
+                  className="btn-secondary btn-accent flex items-center space-x-2"
                 >
                   <Copy size={16} />
                   <span>{copied ? 'Copied!' : 'Copy URL'}</span>
