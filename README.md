@@ -1,4 +1,4 @@
-# ShotLinks - URL Shortener
+# Linkora - URL Shortener
 
 A modern, full-featured URL shortening web application built with Next.js, MongoDB, and Clerk Authentication.
 
@@ -198,7 +198,7 @@ The application is fully responsive and optimized for:
 
 ### Styling
 
-The application uses a Tailwind CSS palette of commando green (`#4b5320`), warm cream (`#fbf8ef`), and charcoal (`#171914`). Adjust the coordinated shades in `tailwind.config.js`:
+The application uses a palette built around cream (`#F3EBDD`), warm off-white (`#FFFCF5`), commando green (`#4B5320`), near-black (`#1D1D18`), and burnt rust (`#C65D32`). Dark mode uses deep forest surfaces with lighter olive and rust accents. Shared CSS variables in `app/globals.css` drive the Tailwind colors, shared UI surfaces, and Clerk sign-in panel:
 
 ```javascript
 theme: {
@@ -253,4 +253,4 @@ If you encounter any issues or have questions:
 
 ---
 
-Made with ❤️ by the ShotLinks team 
+Made with ❤️ by the Linkora team

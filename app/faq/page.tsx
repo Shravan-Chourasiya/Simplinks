@@ -13,8 +13,8 @@ interface FAQItem {
 
 const faqData: FAQItem[] = [
   {
-    question: "What is ShotLinks?",
-    answer: "ShotLinks is a URL shortening service that transforms long, unwieldy URLs into short, memorable links. It's designed to make sharing links easier and more efficient across all platforms."
+    question: "What is Linkora?",
+    answer: "Linkora is a URL shortening service that transforms long, unwieldy URLs into short, memorable links. It's designed to make sharing links easier and more efficient across all platforms."
   },
   {
     question: "How does URL shortening work?",
@@ -25,12 +25,12 @@ const faqData: FAQItem[] = [
     answer: "Yes, your shortened URLs are permanent and will continue to work as long as the original destination URL remains active. We maintain a 99.9% uptime guarantee for our service."
   },
   {
-    question: "Is ShotLinks free to use?",
-    answer: "Yes, ShotLinks is completely free to use! You can create unlimited shortened URLs without any cost. We also offer premium features for power users and businesses."
+    question: "Is Linkora free to use?",
+    answer: "Yes, Linkora is completely free to use! You can create unlimited shortened URLs without any cost. We also offer premium features for power users and businesses."
   },
   {
     question: "Do I need to create an account?",
-    answer: "No, you can use ShotLinks without creating an account. However, signing up allows you to save your URLs, track analytics, and manage your link history."
+    answer: "No, you can use Linkora without creating an account. However, signing up allows you to save your URLs, track analytics, and manage your link history."
   },
   {
     question: "Can I track clicks on my shortened URLs?",
@@ -45,7 +45,7 @@ const faqData: FAQItem[] = [
     answer: "Yes, if you're signed in, you can delete any URLs you've created from your history page. Deleted URLs will no longer redirect to the original destination."
   },
   {
-    question: "Is ShotLinks secure?",
+    question: "Is Linkora secure?",
     answer: "Absolutely! We use enterprise-grade security measures to protect your data. All URLs are encrypted, and we don't store any personal information beyond what's necessary for the service."
   },
   {
@@ -84,16 +84,17 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-xl text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Find answers to common questions about ShotLinks and URL shortening.
+            Find answers to common questions about Linkora and URL shortening.
           </p>
         </div>
 
         {/* FAQ Section */}
         <div className="space-y-4 mb-12">
           {faqData.map((item, index) => (
-            <div key={index} className="card">
+            <div key={index} className="card motion-safe:animate-fade-in">
               <button
                 onClick={() => toggleItem(index)}
+                aria-expanded={openItems.includes(index)}
                 className="w-full flex items-center justify-between text-left"
               >
                 <h3 className="text-lg font-semibold text-secondary-900 dark:text-white pr-4">
@@ -101,9 +102,9 @@ export default function FAQPage() {
                 </h3>
                 <span className="transform transition-transform duration-[420ms]">
                   {openItems.includes(index) ? (
-                    <ChevronUp className="w-5 h-5 text-secondary-600 dark:text-gray-400 flex-shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-secondary-600 dark:text-gray-400 flex-shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0" />
                   )}
                 </span>
               </button>
@@ -133,14 +134,14 @@ export default function FAQPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contact"
-              className="btn-primary inline-flex items-center justify-center"
+              className="btn-primary inline-flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               Contact Support
             </Link>
             <Link
               href="/"
-              className="btn-secondary inline-flex items-center justify-center"
+              className="btn-secondary inline-flex items-center justify-center gap-2"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home

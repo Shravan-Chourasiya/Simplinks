@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
-import { CheckCircle, Users, Globe, Shield } from 'lucide-react';
+import { CheckCircle, Users, Globe, Shield, ArrowRight, Link as LinkIcon } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -12,7 +12,7 @@ export default function AboutPage() {
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-secondary-900 dark:text-white mb-6">
-            About ShotLinks
+            About Linkora
           </h1>
           <p className="text-xl text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
             We're on a mission to make the web more accessible by creating simple, 
@@ -24,13 +24,13 @@ export default function AboutPage() {
         <div className="card mb-12">
           <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">Our Mission</h2>
           <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            At ShotLinks, we believe that sharing information should be effortless. 
+            At Linkora, we believe that sharing information should be effortless.
             Our platform transforms long, unwieldy URLs into short, memorable links 
             that are easy to share across all your favorite platforms.
           </p>
           <p className="text-secondary-600 dark:text-gray-300">
             Whether you're a social media influencer, a business professional, or 
-            just someone who wants to share links more efficiently, ShotLinks provides 
+            just someone who wants to share links more efficiently, Linkora provides
             the tools you need to make your links work harder for you.
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
         {/* Stats Section */}
         <div className="card mb-12">
           <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-8 text-center">
-            ShotLinks by the Numbers
+            Linkora by the Numbers
           </h2>
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
@@ -115,7 +115,7 @@ export default function AboutPage() {
         <div className="card mb-12">
           <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-6">Our Team</h2>
           <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            ShotLinks is built by a passionate team of developers, designers, and 
+            Linkora is built by a passionate team of developers, designers, and
             product specialists who are committed to creating the best URL shortening 
             experience possible.
           </p>
@@ -132,19 +132,21 @@ export default function AboutPage() {
             Ready to Get Started?
           </h2>
           <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            Join thousands of users who trust ShotLinks for their URL shortening needs.
+            Join thousands of users who trust Linkora for their URL shortening needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/"
-              className="btn-primary inline-flex items-center justify-center"
+              className="btn-primary inline-flex items-center justify-center gap-2"
             >
+              <LinkIcon size={16} aria-hidden="true" />
               Start Shortening URLs
             </Link>
             <Link
               href="/faq"
-              className="btn-secondary inline-flex items-center justify-center"
+              className="btn-secondary btn-accent inline-flex items-center justify-center gap-2"
             >
+              <ArrowRight size={16} aria-hidden="true" />
               View FAQ
             </Link>
           </div>
