@@ -11,7 +11,7 @@ import GoogleSignInButton from './GoogleSignInButton';
 export default function Navigation() {
   const { isSignedIn } = useUser();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, palette, setPalette } = useTheme();
   const pathname = usePathname();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -57,6 +57,30 @@ export default function Navigation() {
 
           {/* Desktop Auth and Theme Toggle */}
           <div className="hidden lg:flex items-center space-x-4">
+            <div className="flex items-center gap-1" role="group" aria-label="Color palette">
+              <button
+                onClick={() => setPalette('teal')}
+                aria-pressed={palette === 'teal'}
+                className={`rounded-md px-2 py-1 text-sm transition-colors ${
+                  palette === 'teal'
+                    ? 'bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-100'
+                    : 'text-secondary-600 hover:bg-secondary-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                }`}
+              >
+                Teal
+              </button>
+              <button
+                onClick={() => setPalette('sky')}
+                aria-pressed={palette === 'sky'}
+                className={`rounded-md px-2 py-1 text-sm transition-colors ${
+                  palette === 'sky'
+                    ? 'bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-100'
+                    : 'text-secondary-600 hover:bg-secondary-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                }`}
+              >
+                Sky Surge
+              </button>
+            </div>
             <button
               onClick={toggleTheme}
               className="p-2 text-secondary-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -131,6 +155,30 @@ export default function Navigation() {
                 </Link>
               )}
               <div className="flex items-center justify-between px-3 py-2">
+                <div className="flex items-center gap-1" role="group" aria-label="Color palette">
+                  <button
+                    onClick={() => setPalette('teal')}
+                    aria-pressed={palette === 'teal'}
+                    className={`rounded-md px-2 py-1 text-sm transition-colors ${
+                      palette === 'teal'
+                        ? 'bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-100'
+                        : 'text-secondary-600 hover:bg-secondary-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                    }`}
+                  >
+                    Teal
+                  </button>
+                  <button
+                    onClick={() => setPalette('sky')}
+                    aria-pressed={palette === 'sky'}
+                    className={`rounded-md px-2 py-1 text-sm transition-colors ${
+                      palette === 'sky'
+                        ? 'bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-100'
+                        : 'text-secondary-600 hover:bg-secondary-100 dark:text-gray-300 dark:hover:bg-gray-700'
+                    }`}
+                  >
+                    Sky Surge
+                  </button>
+                </div>
                 <button
                   onClick={toggleTheme}
                   className="flex items-center text-secondary-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"

@@ -34,12 +34,12 @@ export default function RootLayout({
       afterSignOutUrl="/"
       appearance={{
         variables: {
-          colorPrimary: '#606a40',
-          colorBackground: '#f7f3ea',
+          colorPrimary: 'var(--brand-color)',
+          colorBackground: 'var(--surface-color)',
         },
       }}
     >
-      <html lang="en">
+      <html lang="en" data-palette="sky">
         <body className={inter.className}>
           <ThemeProvider>
             {children}
