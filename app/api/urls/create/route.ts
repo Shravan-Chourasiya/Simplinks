@@ -46,9 +46,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Connect to database
-    console.log('Connecting to database...');
     await connectDB();
-    console.log('Database connected successfully');
 
     let shortCode: string;
 
@@ -96,86 +94,27 @@ export async function POST(request: NextRequest) {
       shortCode = generatedCode;
     }
 
-    // Create new URL record or update existing one
-    console.log('Creating new URL record...');
-    
-    let url;
-    
-    if (userId) {
-      // For authenticated users, always create new document
-      url = new Url({
-        originalUrl,
-        shortCode,
-        userId,
-        clickCount: 0,
-        createdAt: new Date(),
-        isActive: true,
-      });
-      await url.save();
-      console.log('URL saved successfully for authenticated user');
-    } else {
-      // For anonymous users (userId = null), check if there's an existing document and overwrite it
-      const existingUrl = await Url.findOne({ userId: null, isActive: true });
-      
-      if (existingUrl) {
-        // Update existing anonymous document with new data
-        console.log('Updating existing anonymous URL record...');
-        url = await Url.findByIdAndUpdate(
-          existingUrl._id,
-          {
-            originalUrl,
-            shortCode,
-            userId: null,
-            clickCount: 0, // Reset click count for new URL
-            createdAt: new Date(),
-            lastAccessed: null, // Reset last accessed time
-            isActive: true,
-          },
-          { returnDocument: 'after' }
-        );
-        console.log('Anonymous URL updated successfully');
-      } else {
-        // Create new document for anonymous user
-        url = new Url({
-          originalUrl,
-          shortCode,
-          userId: null,
-          clickCount: 0,
-          createdAt: new Date(),
-          isActive: true,
-        });
-        await url.save();
-        console.log('URL saved successfully for anonymous user');
-      }
-    }
+    const url = new Url({
+      originalUrl,
+      shortCode,
+      userId: userId ?? null,
+      clickCount: 0,
+      createdAt: new Date(),
+      isActive: true,
+    });
+    await url.save();
 
     return NextResponse.json({
       message: 'URL shortened successfully',
       shortCode,
       originalUrl,
-      shortUrl: `${process.env.NEXT_PUBLIC_APP_URL}/${shortCode}`,
+      shortUrl: `${process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '') || request.nextUrl.origin}/${shortCode}`,
     });
 
   } catch (error) {
     console.error('Error creating short URL:', error);
-    
-    // Handle specific MongoDB errors
-    if (error instanceof Error) {
-      if (error.message.includes('db already exists with different case')) {
-        return NextResponse.json(
-          { message: 'Database configuration error. Please check your MongoDB connection.' },
-          { status: 500 }
-        );
-      }
-      
-      return NextResponse.json(
-        { message: error.message || 'Failed to create short URL' },
-        { status: 500 }
-      );
-    }
-    
     return NextResponse.json(
-      { message: 'Internal server error' },
+      { message: 'Failed to create short URL. Please try again.' },
       { status: 500 }
     );
   }

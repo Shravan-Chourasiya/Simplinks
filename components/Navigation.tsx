@@ -34,11 +34,11 @@ export default function Navigation() {
             <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
               <LinkIcon className="text-white" size={20} />
             </div>
-            <span className="text-xl font-bold text-secondary-900 dark:text-white">Linkora</span>
+            <span className="text-xl font-bold text-secondary-900 dark:text-white">SimpLinks</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={getLinkClassName('/')}>
               Home
             </Link>
@@ -56,7 +56,7 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Auth and Theme Toggle */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             <button
               onClick={toggleTheme}
               className="p-2 text-secondary-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -80,7 +80,7 @@ export default function Navigation() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={toggleMenu}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -94,7 +94,7 @@ export default function Navigation() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-secondary-200 dark:border-gray-700">
               <Link
                 href="/"

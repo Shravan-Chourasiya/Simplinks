@@ -5,15 +5,15 @@ export default function Footer() {
         <div className="text-center">
           <div className="flex items-center justify-center space-x-2 mb-2">
             <div className="w-6 h-6 bg-primary-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">L</span>
+              <span className="text-white font-bold text-sm">S</span>
             </div>
-            <span className="text-lg font-bold text-secondary-900 dark:text-white">Linkora</span>
+            <span className="text-lg font-bold text-secondary-900 dark:text-white">SimpLinks</span>
           </div>
           <p className="text-secondary-600 dark:text-gray-400 mb-4">
             Create short, memorable links that work everywhere
           </p>
-          <p className="text-sm text-secondary-500 dark:text-gray-500">
-            © {new Date().getFullYear()} Linkora. All rights reserved.
+          <p className="text-sm text-secondary-500 dark:text-gray-400">
+            © {new Date().getFullYear()} SimpLinks. All rights reserved.
           </p>
         </div>
       </div>

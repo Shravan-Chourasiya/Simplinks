@@ -1,4 +1,4 @@
-# Linkora - URL Shortener
+# SimpLinks - URL Shortener
 
 A modern, full-featured URL shortening web application built with Next.js, MongoDB, and Clerk Authentication.
 
@@ -49,7 +49,7 @@ Before you begin, ensure you have the following installed:
 
 ```bash
 git clone <repository-url>
-cd shotlinks-url-shortener
+cd simplinks
 ```
 
 ### 2. Install Dependencies
@@ -106,7 +106,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 ## 📁 Project Structure
 
 ```
-shotlinks-url-shortener/
+simplinks/
 ├── app/                    # Next.js app directory
 │   ├── api/               # API routes
 │   │   └── urls/          # URL-related API endpoints
@@ -241,7 +241,7 @@ If you encounter any issues or have questions:
 1. Check the [FAQ page](/faq)
 2. Review the [documentation](docs/)
 3. Open an issue on GitHub
-4. Contact support at support@shotlinks.com
+4. Contact support at support@simplinks.app
 
 ## 🙏 Acknowledgments
 
@@ -253,4 +253,4 @@ If you encounter any issues or have questions:
 
 ---
 
-Made with ❤️ by the Linkora team
+Made with ❤️ by the SimpLinks team

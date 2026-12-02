@@ -14,13 +14,13 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: '#4B5320',
+          background: '#2b3124',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#F3EBDD',
+          color: '#f2f4dd',
           borderRadius: '8px'
         }}
       >
@@ -29,7 +29,7 @@ export default function Icon() {
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#F3EBDD"
+          stroke="#f2f4dd"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"

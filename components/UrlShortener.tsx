@@ -88,7 +88,7 @@ export default function UrlShortener() {
     <div className="w-full max-w-2xl mx-auto motion-safe:animate-slide-up" style={{ animationDelay: '180ms' }}>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label htmlFor="url" className="block text-sm font-medium text-secondary-700 dark:text-gray-300 mb-2">
+          <label htmlFor="url" className="field-label mb-2">
             Enter your long URL
           </label>
           <input
@@ -104,7 +104,7 @@ export default function UrlShortener() {
         </div>
 
         <div>
-          <label htmlFor="customCode" className="block text-sm font-medium text-secondary-700 dark:text-gray-300 mb-2">
+          <label htmlFor="customCode" className="field-label mb-2">
             Custom alias (optional)
           </label>
           <div className="relative">
