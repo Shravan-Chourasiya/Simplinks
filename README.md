@@ -1,6 +1,6 @@
 # SimpLinks - URL Shortener
 
-A modern, full-featured URL shortening web application built with Next.js, MongoDB, and Clerk Authentication.
+A modern, full-featured URL shortening web application built with Next.js, Typescript, MongoDB, and Clerk Authentication.
 
 ## 🚀 Features
 
