@@ -229,7 +229,7 @@ export default function HistoryPage() {
             </div>
           ) : (
             <>
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-secondary-200 dark:border-gray-600 bg-secondary-50 dark:bg-gray-800">

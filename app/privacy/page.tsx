@@ -155,8 +155,7 @@ export default function PrivacyPage() {
                 If you have any questions about this Privacy Policy or our data practices, please contact us at:
               </p>
               <p className="text-secondary-600 dark:text-gray-300">
-                Email: privacy@shotlinks.com<br />
-                Address: [Your Company Address]
+                Email: privacy@simplinks.app
               </p>
             </section>
 

@@ -2,7 +2,9 @@ import { z } from 'zod';
 
 // URL validation schema
 export const urlSchema = z.object({
-  url: z.string().url('Please enter a valid URL'),
+  url: z.string()
+    .url('Please enter a valid URL')
+    .refine(isValidUrl, 'Only http and https links are supported'),
 });
 
 // Generate random short code
@@ -18,8 +20,8 @@ export function generateShortCode(length: number = 6): string {
 // Validate URL format
 export function isValidUrl(url: string): boolean {
   try {
-    new URL(url);
-    return true;
+    const parsedUrl = new URL(url);
+    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
   } catch {
     return false;
   }

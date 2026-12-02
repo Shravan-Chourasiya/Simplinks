@@ -31,7 +31,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       {/* Error Message */}
       {error && (
         <div className="max-w-4xl mx-auto px-4 pt-6">
-          <div className="bg-accent-50 dark:bg-accent-50/20 border border-accent-200 dark:border-accent-800 rounded-lg p-4 mb-6">
+          <div className="bg-accent-50 dark:bg-accent-100/40 border border-accent-200 dark:border-accent-600/60 dark:text-accent-400 rounded-lg p-4 mb-6">
             <div className="flex items-center">
               <AlertCircle className="w-5 h-5 text-accent-600 dark:text-accent-400 mr-3" />
               <div>
@@ -49,8 +49,8 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="py-20 px-4 motion-safe:animate-fade-in">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-secondary-900 dark:text-white mb-6 motion-safe:animate-slide-up">
-            <span className="text-accent-400">Shorten URLs</span>{' '}with{' '}
-            <span className="text-primary-600 dark:text-primary-400">Linkora</span>
+            <span className="text-primary-600 dark:text-primary-400">Shorten URLs</span>{' '}with{' '}
+            <span className="text-primary-600 dark:text-primary-400">SimpLinks</span>
           </h1>
           <p className="text-xl text-secondary-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto motion-safe:animate-slide-up" style={{ animationDelay: '100ms' }}>
             Create short, memorable links that are easy to share. 
@@ -66,8 +66,8 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="py-20 px-4 bg-white dark:bg-gray-800 motion-safe:animate-fade-in">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 dark:text-white mb-4">
-              Why Choose Linkora?
+            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 dark:text-gray-50 mb-4">
+              Why Choose SimpLinks?
             </h2>
             <p className="text-lg text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
               Powerful features to make your links work harder for you
@@ -136,23 +136,23 @@ export default async function HomePage({ searchParams }: PageProps) {
           <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 dark:text-white mb-4">
             Ready to Get Started?
           </h2>
-          <p className="text-lg text-secondary-600 dark:text-gray-300 mb-8">
-            Join thousands of users who trust Linkora for their URL shortening needs
+          <p className="text-lg text-secondary-600 dark:text-gray-400 mb-8">
+            Join thousands of users who trust SimpLinks for their URL shortening needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/about"
-              className="btn-primary inline-flex items-center justify-center gap-2"
+              href="/history"
+              className="btn-primary inline-flex items-center justify-center gap-2 dark:bg-gray-100 dark:text-gray-900"
             >
               <ArrowRight size={16} aria-hidden="true" />
-              Learn More
+              Open dashboard
             </Link>
             <Link
               href="/faq"
-              className="btn-secondary btn-accent inline-flex items-center justify-center gap-2"
+              className="btn-secondary btn-accent inline-flex items-center justify-center gap-2 dark:border-gray-600 dark:text-gray-300"
             >
               <ArrowRight size={16} aria-hidden="true" />
-              View FAQ
+              Read the FAQ
             </Link>
           </div>
         </div>

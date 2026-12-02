@@ -13,8 +13,8 @@ interface FAQItem {
 
 const faqData: FAQItem[] = [
   {
-    question: "What is Linkora?",
-    answer: "Linkora is a URL shortening service that transforms long, unwieldy URLs into short, memorable links. It's designed to make sharing links easier and more efficient across all platforms."
+    question: "What is SimpLinks?",
+    answer: "SimpLinks is a URL shortening service that transforms long, unwieldy URLs into short, memorable links. It's designed to make sharing links easier and more efficient across all platforms."
   },
   {
     question: "How does URL shortening work?",
@@ -25,12 +25,12 @@ const faqData: FAQItem[] = [
     answer: "Yes, your shortened URLs are permanent and will continue to work as long as the original destination URL remains active. We maintain a 99.9% uptime guarantee for our service."
   },
   {
-    question: "Is Linkora free to use?",
-    answer: "Yes, Linkora is completely free to use! You can create unlimited shortened URLs without any cost. We also offer premium features for power users and businesses."
+    question: "Is SimpLinks free to use?",
+    answer: "Yes, SimpLinks is completely free to use! You can create unlimited shortened URLs without any cost. We also offer premium features for power users and businesses."
   },
   {
     question: "Do I need to create an account?",
-    answer: "No, you can use Linkora without creating an account. However, signing up allows you to save your URLs, track analytics, and manage your link history."
+    answer: "No, you can use SimpLinks without creating an account. However, signing up allows you to save your URLs, track analytics, and manage your link history."
   },
   {
     question: "Can I track clicks on my shortened URLs?",
@@ -45,7 +45,7 @@ const faqData: FAQItem[] = [
     answer: "Yes, if you're signed in, you can delete any URLs you've created from your history page. Deleted URLs will no longer redirect to the original destination."
   },
   {
-    question: "Is Linkora secure?",
+    question: "Is SimpLinks secure?",
     answer: "Absolutely! We use enterprise-grade security measures to protect your data. All URLs are encrypted, and we don't store any personal information beyond what's necessary for the service."
   },
   {
@@ -79,12 +79,12 @@ export default function FAQPage() {
       
       <div className="max-w-4xl mx-auto px-4 py-12">
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-secondary-900 dark:text-white mb-6">
+        <div className="text-center mb-10 sm:mb-16">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-secondary-900 dark:text-white mb-6">
             Frequently Asked Questions
           </h1>
           <p className="text-xl text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Find answers to common questions about Linkora and URL shortening.
+            Find answers to common questions about SimpLinks and URL shortening.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export default function FAQPage() {
               </button>
               <div
                 className={`overflow-hidden transition-all duration-[420ms] ease-in-out ${
-                  openItems.includes(index) ? 'max-h-96' : 'max-h-0'
+                  openItems.includes(index) ? 'max-h-[60rem]' : 'max-h-0'
                 }`}
               >
                 <div className="mt-4 pt-4 border-t border-secondary-200 dark:border-gray-600">

@@ -8,19 +8,19 @@ import ToastNotifications from '@/components/ToastNotifications'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Linkora - URL Shortener',
-  description: 'Create short, memorable links with Linkora. Fast, reliable, and secure URL shortening service.',
-  keywords: 'URL shortener, link shortener, short links, Linkora',
-  authors: [{ name: 'Linkora Team' }],
+  title: 'SimpLinks - URL Shortener',
+  description: 'Create short, memorable links with SimpLinks. Fast, reliable, and secure URL shortening service.',
+  keywords: 'URL shortener, link shortener, short links, SimpLinks',
+  authors: [{ name: 'SimpLinks Team' }],
   openGraph: {
-    title: 'Linkora - URL Shortener',
-    description: 'Create short, memorable links with Linkora',
+    title: 'SimpLinks - URL Shortener',
+    description: 'Create short, memorable links with SimpLinks',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Linkora - URL Shortener',
-    description: 'Create short, memorable links with Linkora',
+    title: 'SimpLinks - URL Shortener',
+    description: 'Create short, memorable links with SimpLinks',
   },
 }
 
@@ -34,8 +34,8 @@ export default function RootLayout({
       afterSignOutUrl="/"
       appearance={{
         variables: {
-          colorPrimary: 'var(--brand-color)',
-          colorBackground: 'var(--surface-color)',
+          colorPrimary: '#606a40',
+          colorBackground: '#f7f3ea',
         },
       }}
     >

@@ -16,7 +16,7 @@ export default function TermsPage() {
           
           <div className="prose prose-secondary max-w-none">
             <p className="text-secondary-600 dark:text-gray-300 mb-6">
-              <strong>Last updated:</strong> December 2024
+              <strong>Last updated:</strong> November 2026
             </p>
 
             <section className="mb-8">
@@ -24,7 +24,7 @@ export default function TermsPage() {
                 1. Acceptance of Terms
               </h2>
               <p className="text-secondary-600 dark:text-gray-300 mb-4">
-                By accessing and using Linkora ("the Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+                By accessing and using SimpLinks ("the Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
               </p>
             </section>
 
@@ -33,7 +33,7 @@ export default function TermsPage() {
                 2. Description of Service
               </h2>
               <p className="text-secondary-600 dark:text-gray-300 mb-4">
-                Linkora is a URL shortening service that allows users to create shorter, more manageable links from long URLs. The service is provided "as is" and we make no warranties about the reliability or availability of the service.
+                SimpLinks is a URL shortening service that allows users to create shorter, more manageable links from long URLs. The service is provided "as is" and we make no warranties about the reliability or availability of the service.
               </p>
             </section>
 
@@ -92,7 +92,7 @@ export default function TermsPage() {
                 7. Limitation of Liability
               </h2>
               <p className="text-secondary-600 dark:text-gray-300 mb-4">
-                In no event shall Linkora be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your use of the service.
+                In no event shall SimpLinks be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your use of the service.
               </p>
             </section>
 
@@ -122,8 +122,7 @@ export default function TermsPage() {
                 If you have any questions about these Terms of Service, please contact us at:
               </p>
               <p className="text-secondary-600 dark:text-gray-300">
-                Email: legal@shotlinks.com<br />
-                Address: [Your Company Address]
+                Email: legal@simplinks.app
               </p>
             </section>
 
