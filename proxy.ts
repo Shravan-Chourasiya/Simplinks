@@ -13,7 +13,7 @@ const publicRoutes = new Set([
 
 export default clerkMiddleware(async (auth, request) => {
   const { pathname } = request.nextUrl;
-  const isShortCodeRoute = /^\/[a-zA-Z0-9-]+$/.test(pathname);
+  const isShortCodeRoute = /^\/[a-zA-Z0-9_-]+$/.test(pathname);
   const isRedirectApiRoute = pathname.startsWith('/api/urls/redirect/');
   const isSignInRoute = pathname === '/sign-in' || pathname.startsWith('/sign-in/');
 

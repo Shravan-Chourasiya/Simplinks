@@ -52,9 +52,9 @@ export async function POST(request: NextRequest) {
 
     if (customCode) {
       // Validate custom code
-      if (!/^[a-zA-Z0-9-]{1,}$/.test(customCode)) {
+      if (!/^[a-zA-Z0-9_-]+$/.test(customCode)) {
         return NextResponse.json(
-          { message: 'Custom alias must be at least 1 character long and contain only letters, numbers, and hyphens.' },
+          { message: 'Custom alias must contain only letters, numbers, underscores, and hyphens.' },
           { status: 400 }
         );
       }

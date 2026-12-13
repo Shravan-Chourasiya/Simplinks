@@ -49,7 +49,7 @@ export default function UrlShortener() {
       setShortenedUrl({
         originalUrl: validatedUrl.url,
         shortCode: data.shortCode,
-        shortUrl: `${window.location.origin}/${data.shortCode}`,
+        shortUrl: data.shortUrl,
       });
       
       setUrl('');
