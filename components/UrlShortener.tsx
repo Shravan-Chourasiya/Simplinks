@@ -26,6 +26,12 @@ export default function UrlShortener() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Require custom alias for shortened links
+    if (!customCode || !customCode.trim()) {
+      toast.error('Custom alias is required for shortened links');
+      return;
+    }
+
     try {
       // Validate URL
       const validatedUrl = urlSchema.parse({ url });
@@ -39,7 +45,7 @@ export default function UrlShortener() {
         },
         body: JSON.stringify({
           originalUrl: validatedUrl.url,
-          shortCode: customCode || undefined,
+          shortCode: customCode,
         }),
       });
 
@@ -85,7 +91,7 @@ export default function UrlShortener() {
         },
         body: JSON.stringify({
           originalUrl: validatedUrl.url,
-          shortCode: customCode || undefined,
+          shortCode: customCode || undefined, // QR codes can work without alias
           isQrCode: true,
         }),
       });
@@ -156,7 +162,7 @@ export default function UrlShortener() {
 
         <div>
           <label htmlFor="customCode" className="field-label mb-2">
-            Custom alias (optional)
+            Custom alias <span className="text-accent-500">*</span> (required for shortened links, optional for QR codes)
           </label>
           <div className="relative">
             <input
@@ -166,14 +172,14 @@ export default function UrlShortener() {
               onChange={(e) => setCustomCode(e.target.value)}
               placeholder="my-awesome-link"
               className="input-field w-full"
-              disabled={isLoading}
+              disabled={isLoading || isGeneratingQr}
             />
           </div>
         </div>
 
         <button
           type="submit"
-          disabled={isLoading || isGeneratingQr || !url.trim()}
+          disabled={isLoading || isGeneratingQr || !url.trim() || !customCode.trim()}
           className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed w-full"
         >
           {isLoading ? (
