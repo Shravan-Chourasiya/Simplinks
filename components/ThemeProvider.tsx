@@ -3,27 +3,16 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
-type Palette = 'teal' | 'sky';
 
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;
-  palette: Palette;
-  setPalette: (palette: Palette) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
-  const [palette, setPalette] = useState<Palette>('sky');
-
-  useEffect(() => {
-    const savedPalette = localStorage.getItem('palette');
-    if (savedPalette === 'teal' || savedPalette === 'sky') {
-      setPalette(savedPalette);
-    }
-  }, []);
 
   useEffect(() => {
     // Apply theme to document
@@ -35,17 +24,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [theme]);
 
-  useEffect(() => {
-    document.documentElement.dataset.palette = palette;
-    localStorage.setItem('palette', palette);
-  }, [palette]);
-
   const toggleTheme = () => {
     setTheme(prev => prev === 'light' ? 'dark' : 'light');
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, palette, setPalette }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

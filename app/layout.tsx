@@ -39,7 +39,7 @@ export default function RootLayout({
         },
       }}
     >
-      <html lang="en" data-palette="sky">
+      <html lang="en">
         <body className={inter.className}>
           <ThemeProvider>
             {children}
