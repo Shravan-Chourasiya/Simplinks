@@ -1,12 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-	throw new Error(
-		"Please define the MONGODB_URI environment variable inside .env.local",
-	);
-}
+const MONGODB_URI = process.env.MONGODB_URI;
 
 type MongooseCache = {
 	conn: typeof mongoose | null;
@@ -23,6 +17,13 @@ if (!global.mongoose) {
 const cached = global.mongoose;
 
 async function connectDB() {
+	// Check if MONGODB_URI is defined at runtime
+	if (!MONGODB_URI) {
+		throw new Error(
+			"Please define the MONGODB_URI environment variable inside .env.local",
+		);
+	}
+
 	// Check if the existing connection is still alive
 	if (cached.conn && mongoose.connection.readyState === 1) {
 		return cached.conn;

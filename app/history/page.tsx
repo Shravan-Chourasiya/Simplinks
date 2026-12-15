@@ -483,7 +483,7 @@ export default function HistoryPage() {
                         <div className="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center"><span className="text-sm font-semibold text-primary-700 dark:text-primary-300">{click.country}</span></div>
                         <div><p className="text-sm font-medium text-secondary-900 dark:text-white">{click.country === "Unknown" ? "Unknown Location" : click.country}</p><p className="text-xs text-secondary-500 dark:text-gray-400">{new Date(click.clickedAt).toLocaleString()}</p></div>
                       </div>
-                      <div className="text-xs text-secondary-500 dark:text-gray-400">#{clickLogUrl.clicks.length - index}</div>
+                      <div className="text-xs text-secondary-500 dark:text-gray-400">#{clickLogUrl.clicks!.length - index}</div>
                     </div>
                   )).reverse()}
                 </div>
