@@ -1,121 +1,132 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@clerk/nextjs/server';
-import connectDB from '@/lib/database';
-import Url from '@/models/Url';
-import { generateShortCode, isValidUrl } from '@/lib/utils';
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@clerk/nextjs/server";
+import connectDB from "@/lib/database";
+import Url from "@/models/Url";
+import { generateShortCode, isValidUrl } from "@/lib/utils";
 
 // Rate limiting store (in production, use Redis)
 const rateLimitStore = new Map<string, number>();
 
 export async function POST(request: NextRequest) {
-  try {
-    const { userId } = await auth();
-    const body = await request.json();
-    const { originalUrl, shortCode: customCode } = body;
+	try {
+		const { userId } = await auth();
+		const body = await request.json();
+		const { originalUrl, shortCode: customCode } = body;
 
-    // Validate input
-    if (!originalUrl || typeof originalUrl !== 'string') {
-      return NextResponse.json(
-        { message: 'Original URL is required' },
-        { status: 400 }
-      );
-    }
+		// Validate input
+		if (!originalUrl || typeof originalUrl !== "string") {
+			return NextResponse.json(
+				{ message: "Original URL is required" },
+				{ status: 400 },
+			);
+		}
 
-    // Validate URL format
-    if (!isValidUrl(originalUrl)) {
-      return NextResponse.json(
-        { message: 'Please provide a valid URL' },
-        { status: 400 }
-      );
-    }
+		// Validate URL format
+		if (!isValidUrl(originalUrl)) {
+			return NextResponse.json(
+				{ message: "Please provide a valid URL" },
+				{ status: 400 },
+			);
+		}
 
-    // Rate limiting only for non-authenticated users
-    if (!userId) {
-      const clientIP = request.headers.get('x-forwarded-for') || 'unknown';
-      const lastRequest = rateLimitStore.get(clientIP);
-      const now = Date.now();
-      
-      if (lastRequest && now - lastRequest < 60000) { // 1 minute limit
-        return NextResponse.json(
-          { message: 'Rate limit exceeded. Please sign in for unlimited access.' },
-          { status: 429 }
-        );
-      }
-      
-      rateLimitStore.set(clientIP, now);
-    }
+		// Rate limiting only for non-authenticated users
+		if (!userId) {
+			const clientIP = request.headers.get("x-forwarded-for") || "unknown";
+			const lastRequest = rateLimitStore.get(clientIP);
+			const now = Date.now();
 
-    // Connect to database
-    await connectDB();
+			if (lastRequest && now - lastRequest < 60000) {
+				// 1 minute limit
+				return NextResponse.json(
+					{
+						message:
+							"Rate limit exceeded. Please sign in for unlimited access.",
+					},
+					{ status: 429 },
+				);
+			}
 
-    let shortCode: string;
+			rateLimitStore.set(clientIP, now);
+		}
 
-    if (customCode) {
-      // Validate custom code
-      if (!/^[a-zA-Z0-9_-]+$/.test(customCode)) {
-        return NextResponse.json(
-          { message: 'Custom alias must contain only letters, numbers, underscores, and hyphens.' },
-          { status: 400 }
-        );
-      }
-      
-      const existing = await Url.findOne({ shortCode: customCode });
-      if (existing) {
-        return NextResponse.json(
-          { message: 'This custom alias is already in use. Please choose another one.' },
-          { status: 409 } // 409 Conflict
-        );
-      }
-      shortCode = customCode;
-    } else {
-      // Generate unique short code
-      let isUnique = false;
-      let attempts = 0;
-      const maxAttempts = 10;
-      let generatedCode = '';
+		// Connect to database
+		await connectDB();
 
-      while (!isUnique && attempts < maxAttempts) {
-        generatedCode = generateShortCode(6);
-        const existingUrl = await Url.findOne({ shortCode: generatedCode });
-        
-        if (!existingUrl) {
-          isUnique = true;
-        } else {
-          attempts++;
-        }
-      }
+		let shortCode: string;
 
-      if (!isUnique) {
-        return NextResponse.json(
-          { message: 'Failed to generate unique short code. Please try again.' },
-          { status: 500 }
-        );
-      }
-      shortCode = generatedCode;
-    }
+		if (customCode) {
+			// Validate custom code
+			if (!/^[a-zA-Z0-9_-]+$/.test(customCode)) {
+				return NextResponse.json(
+					{
+						message:
+							"Custom alias must contain only letters, numbers, underscores, and hyphens.",
+					},
+					{ status: 400 },
+				);
+			}
 
-    const url = new Url({
-      originalUrl,
-      shortCode,
-      userId: userId ?? null,
-      clickCount: 0,
-      createdAt: new Date(),
-      isActive: true,
-    });
-    await url.save();
+			const existing = await Url.findOne({ shortCode: customCode });
+			if (existing) {
+				return NextResponse.json(
+					{
+						message:
+							"This custom alias is already in use. Please choose another one.",
+					},
+					{ status: 409 }, // 409 Conflict
+				);
+			}
+			shortCode = customCode;
+		} else {
+			// Generate unique short code
+			let isUnique = false;
+			let attempts = 0;
+			const maxAttempts = 10;
+			let generatedCode = "";
 
-    return NextResponse.json({
-      message: 'URL shortened successfully',
-      shortCode,
-      originalUrl,
-      shortUrl: `${process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '') || request.nextUrl.origin}/${shortCode}`,
-    });
+			while (!isUnique && attempts < maxAttempts) {
+				generatedCode = generateShortCode(6);
+				const existingUrl = await Url.findOne({ shortCode: generatedCode });
 
-  } catch (error) {
-    console.error('Error creating short URL:', error);
-    return NextResponse.json(
-      { message: 'Failed to create short URL. Please try again.' },
-      { status: 500 }
-    );
-  }
-} 
+				if (!existingUrl) {
+					isUnique = true;
+				} else {
+					attempts++;
+				}
+			}
+
+			if (!isUnique) {
+				return NextResponse.json(
+					{
+						message: "Failed to generate unique short code. Please try again.",
+					},
+					{ status: 500 },
+				);
+			}
+			shortCode = generatedCode;
+		}
+
+		const url = new Url({
+			originalUrl,
+			shortCode,
+			userId: userId ?? null,
+			clickCount: 0,
+			createdAt: new Date(),
+			isActive: true,
+		});
+		await url.save();
+
+		return NextResponse.json({
+			message: "URL shortened successfully",
+			shortCode,
+			originalUrl,
+			shortUrl: `${request.nextUrl.origin}/${shortCode}`,
+		});
+	} catch (error) {
+		console.error("Error creating short URL:", error);
+		return NextResponse.json(
+			{ message: "Failed to create short URL. Please try again." },
+			{ status: 500 },
+		);
+	}
+}
