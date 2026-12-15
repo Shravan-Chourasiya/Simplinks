@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useUser } from '@clerk/nextjs';
-import { Link, Copy, ExternalLink, Check, Lightbulb } from 'lucide-react';
+import { Link, Copy, ExternalLink, Check, Lightbulb, QrCode } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { urlSchema } from '@/lib/utils';
 import { copyToClipboard } from '@/lib/utils';
+import QrCodeComponent from './QrCode';
 
 interface ShortenedUrl {
   originalUrl: string;
@@ -18,17 +19,19 @@ export default function UrlShortener() {
   const [url, setUrl] = useState('');
   const [customCode, setCustomCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isGeneratingQr, setIsGeneratingQr] = useState(false);
   const [shortenedUrl, setShortenedUrl] = useState<ShortenedUrl | null>(null);
   const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       // Validate URL
       const validatedUrl = urlSchema.parse({ url });
-      
+
       setIsLoading(true);
-      
+
       const response = await fetch('/api/urls/create', {
         method: 'POST',
         headers: {
@@ -51,7 +54,7 @@ export default function UrlShortener() {
         shortCode: data.shortCode,
         shortUrl: data.shortUrl,
       });
-      
+
       setUrl('');
       setCustomCode('');
       toast.success('URL shortened successfully!');
@@ -66,9 +69,57 @@ export default function UrlShortener() {
     }
   };
 
+  const handleGenerateQr = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      // Validate URL
+      const validatedUrl = urlSchema.parse({ url });
+
+      setIsGeneratingQr(true);
+
+      const response = await fetch('/api/urls/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          originalUrl: validatedUrl.url,
+          shortCode: customCode || undefined,
+          isQrCode: true,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to generate QR code');
+      }
+
+      setShortenedUrl({
+        originalUrl: validatedUrl.url,
+        shortCode: data.shortCode,
+        shortUrl: data.shortUrl,
+      });
+
+      setUrl('');
+      setCustomCode('');
+      setShowQr(true);
+      toast.success('QR code generated successfully!');
+    } catch (error) {
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else {
+        toast.error('An unexpected error occurred');
+      }
+    } finally {
+      setIsGeneratingQr(false);
+    }
+  };
+
   const handleCopy = async () => {
     if (!shortenedUrl) return;
-    
+
     const success = await copyToClipboard(shortenedUrl.shortUrl);
     if (success) {
       setCopied(true);
@@ -122,7 +173,7 @@ export default function UrlShortener() {
 
         <button
           type="submit"
-          disabled={isLoading || !url.trim()}
+          disabled={isLoading || isGeneratingQr || !url.trim()}
           className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed w-full"
         >
           {isLoading ? (
@@ -134,6 +185,25 @@ export default function UrlShortener() {
             <div className="flex items-center justify-center space-x-2">
               <Link size={16} />
               <span>Shorten URL</span>
+            </div>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleGenerateQr}
+          disabled={isLoading || isGeneratingQr || !url.trim()}
+          className="btn-secondary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isGeneratingQr ? (
+            <div className="flex items-center justify-center space-x-2">
+              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+              <span>Generating QR...</span>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center space-x-2">
+              <QrCode size={16} />
+              <span>Generate QR Code</span>
             </div>
           )}
         </button>
@@ -155,7 +225,7 @@ export default function UrlShortener() {
             <h3 className="text-lg font-semibold text-secondary-900 dark:text-white mb-4">
               Your shortened URL
             </h3>
-            
+
             <div className="space-y-4">
               {/* Original URL */}
               <div>
@@ -203,10 +273,25 @@ export default function UrlShortener() {
                   <Copy size={16} />
                   <span>{copied ? 'Copied!' : 'Copy URL'}</span>
                 </button>
+                <button
+                  onClick={() => setShowQr(true)}
+                  className="btn-secondary flex items-center space-x-2"
+                >
+                  <QrCode size={16} />
+                  <span>QR Code</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
+      )}
+
+      {/* QR Code Modal */}
+      {showQr && shortenedUrl && (
+        <QrCodeComponent
+          value={shortenedUrl.shortUrl}
+          onClose={() => setShowQr(false)}
+        />
       )}
     </div>
   );

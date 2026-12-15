@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
 	try {
 		const { userId } = await auth();
 		const body = await request.json();
-		const { originalUrl, shortCode: customCode } = body;
+		const { originalUrl, shortCode: customCode, isQrCode } = body;
 
 		// Validate input
 		if (!originalUrl || typeof originalUrl !== "string") {
@@ -113,6 +113,7 @@ export async function POST(request: NextRequest) {
 			clickCount: 0,
 			createdAt: new Date(),
 			isActive: true,
+			isQrCode: isQrCode ?? false,
 		});
 		await url.save();
 

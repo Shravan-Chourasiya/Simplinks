@@ -57,51 +57,51 @@
 
 :root.dark {
 	color-scheme: dark;
-	--foreground-color: #dbeafe;
-	--surface-color: #0f172a;
-	--border-color: #1e3a8a;
+	--foreground-color: #e5e7eb;
+	--surface-color: #111827;
+	--border-color: #374151;
 	--brand-color: #60a5fa;
 	--accent-color: #3b82f6;
-	--color-cream: 15 23 42;
-	--color-ink: 219 234 254;
+	--color-cream: 17 24 39;
+	--color-ink: 229 231 235;
 	--color-white: 255 255 255;
 	--color-primary-50: 30 58 138;
 	--color-primary-100: 30 64 175;
 	--color-primary-200: 29 78 216;
-	--color-primary-300: 37 99 235;
-	--color-primary-400: 59 130 246;
-	--color-primary-500: 96 165 250;
+	--color-primary-300: 59 130 246;
+	--color-primary-400: 96 165 250;
+	--color-primary-500: 147 197 253;
 	--color-primary-600: 96 165 250;
 	--color-primary-700: 147 197 253;
 	--color-primary-800: 191 219 254;
 	--color-primary-900: 219 234 254;
-	--color-secondary-50: 15 23 42;
-	--color-secondary-100: 30 41 59;
-	--color-secondary-200: 51 65 85;
-	--color-secondary-300: 71 85 105;
-	--color-secondary-400: 100 116 139;
-	--color-secondary-500: 148 163 184;
-	--color-secondary-600: 203 213 225;
-	--color-secondary-700: 226 232 240;
-	--color-secondary-800: 241 245 249;
-	--color-secondary-900: 248 250 252;
-	--color-gray-50: 248 250 252;
-	--color-gray-100: 241 245 249;
-	--color-gray-200: 226 232 240;
-	--color-gray-300: 203 213 225;
-	--color-gray-400: 148 163 184;
-	--color-gray-500: 100 116 139;
-	--color-gray-600: 71 85 105;
-	--color-gray-700: 51 65 85;
-	--color-gray-800: 30 41 59;
-	--color-gray-900: 15 23 42;
+	--color-secondary-50: 17 24 39;
+	--color-secondary-100: 31 41 55;
+	--color-secondary-200: 55 65 81;
+	--color-secondary-300: 75 85 99;
+	--color-secondary-400: 107 114 128;
+	--color-secondary-500: 156 163 175;
+	--color-secondary-600: 209 213 219;
+	--color-secondary-700: 229 231 235;
+	--color-secondary-800: 243 244 246;
+	--color-secondary-900: 249 250 251;
+	--color-gray-50: 249 250 251;
+	--color-gray-100: 243 244 246;
+	--color-gray-200: 229 231 235;
+	--color-gray-300: 209 213 219;
+	--color-gray-400: 156 163 175;
+	--color-gray-500: 107 114 128;
+	--color-gray-600: 75 85 99;
+	--color-gray-700: 55 65 81;
+	--color-gray-800: 31 41 55;
+	--color-gray-900: 17 24 39;
 	--color-gray-950: 3 7 18;
 	--color-accent-50: 30 58 138;
 	--color-accent-100: 30 64 175;
 	--color-accent-200: 29 78 216;
-	--color-accent-300: 37 99 235;
-	--color-accent-400: 59 130 246;
-	--color-accent-500: 96 165 250;
+	--color-accent-300: 59 130 246;
+	--color-accent-400: 96 165 250;
+	--color-accent-500: 147 197 253;
 	--color-accent-600: 147 197 253;
 	--color-accent-700: 191 219 254;
 	--color-accent-800: 219 234 254;
@@ -192,7 +192,7 @@ body {
 	}
 
 	:root.dark .gradient-bg {
-		background-color: var(--surface-color);
+		background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
 	}
 }
 

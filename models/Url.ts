@@ -8,6 +8,7 @@ export interface IUrl extends Document {
 	createdAt: Date;
 	lastAccessed?: Date;
 	isActive: boolean;
+	isQrCode?: boolean;
 	clicks: Array<{
 		country: string;
 		clickedAt: Date;
@@ -52,6 +53,10 @@ const UrlSchema: Schema = new Schema({
 	isActive: {
 		type: Boolean,
 		default: true,
+	},
+	isQrCode: {
+		type: Boolean,
+		default: false,
 	},
 	clicks: {
 		type: [

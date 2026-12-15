@@ -5,10 +5,11 @@ import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { Search, Copy, ExternalLink, Trash2, Calendar, BarChart3, ArrowUpDown, ChevronLeft, ChevronRight, QrCode, Eye, X, Activity } from 'lucide-react';
+import { Copy, ExternalLink, Trash2, Download, Eye, QrCode as QrCodeIcon } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { formatDate, copyToClipboard } from '@/lib/utils';
 import QrCodeComponent from '@/components/QrCode';
+import QRCode from 'qrcode';
 
 interface UrlRecord {
   _id: string;
@@ -17,48 +18,32 @@ interface UrlRecord {
   clickCount: number;
   createdAt: string;
   lastAccessed?: string;
-  clicks?: Array<{
-    country: string;
-    clickedAt: string;
-  }>;
-  healthStatus?: 'unknown' | 'up' | 'down';
-  lastHealthCheckAt?: string;
-  lastHttpStatus?: number;
-  healthChecksTotal?: number;
-  healthChecksPassed?: number;
+  isQrCode?: boolean;
 }
 
 interface AccountStats {
   totalLinks: number;
   totalClicks: number;
-  topLink: {
-    originalUrl: string;
-    shortCode: string;
-    clickCount: number;
-  } | null;
+  totalQrCodes: number;
 }
+
+type TabType = 'links' | 'qrcodes';
 
 export default function HistoryPage() {
   const { isSignedIn, isLoaded } = useUser();
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<TabType>('links');
   const [urls, setUrls] = useState<UrlRecord[]>([]);
+  const [qrCodes, setQrCodes] = useState<UrlRecord[]>([]);
   const [stats, setStats] = useState<AccountStats>({
     totalLinks: 0,
     totalClicks: 0,
-    topLink: null,
+    totalQrCodes: 0,
   });
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [sortBy, setSortBy] = useState<'createdAt' | 'clickCount'>('createdAt');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
-  const [clickLogUrl, setClickLogUrl] = useState<UrlRecord | null>(null);
-  const [checkingHealthId, setCheckingHealthId] = useState<string | null>(null);
-
-  const itemsPerPage = 10;
+  const [showQrModal, setShowQrModal] = useState<string | null>(null);
+  const [viewingUrl, setViewingUrl] = useState<UrlRecord | null>(null);
 
   useEffect(() => {
     if (isLoaded && !isSignedIn) {
@@ -69,31 +54,32 @@ export default function HistoryPage() {
   const fetchUrls = useCallback(async () => {
     try {
       setLoading(true);
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        limit: itemsPerPage.toString(),
-        sortBy,
-        sortOrder,
-        search: searchTerm,
-      });
-
-      const response = await fetch(`/api/urls/history?${params}`);
+      const response = await fetch('/api/urls/history');
       const data = await response.json();
 
       if (!response.ok) {
         throw new Error(data.message);
       }
 
-      setUrls(data.urls);
-      setStats(data.stats);
-      setTotalPages(Math.ceil(data.total / itemsPerPage));
+      // Separate URLs and QR codes
+      const allUrls = data.urls || [];
+      const regularUrls = allUrls.filter((url: UrlRecord) => !url.isQrCode);
+      const qrCodesUrls = allUrls.filter((url: UrlRecord) => url.isQrCode);
+
+      setUrls(regularUrls);
+      setQrCodes(qrCodesUrls);
+      setStats({
+        totalLinks: regularUrls.length,
+        totalClicks: data.stats?.totalClicks || 0,
+        totalQrCodes: qrCodesUrls.length,
+      });
     } catch (error) {
       toast.error('Failed to load URLs');
       console.error('Error fetching URLs:', error);
     } finally {
       setLoading(false);
     }
-  }, [currentPage, itemsPerPage, searchTerm, sortBy, sortOrder]);
+  }, []);
 
   useEffect(() => {
     if (isSignedIn) {
@@ -102,7 +88,7 @@ export default function HistoryPage() {
   }, [isSignedIn, fetchUrls]);
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this URL?')) return;
+    if (!confirm('Are you sure you want to delete this?')) return;
 
     try {
       setDeletingId(id);
@@ -111,14 +97,15 @@ export default function HistoryPage() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to delete URL');
+        throw new Error('Failed to delete');
       }
 
       setUrls(urls.filter(url => url._id !== id));
+      setQrCodes(qrCodes.filter(qr => qr._id !== id));
       await fetchUrls();
-      toast.success('URL deleted successfully');
+      toast.success('Deleted successfully');
     } catch {
-      toast.error('Failed to delete URL');
+      toast.error('Failed to delete');
     } finally {
       setDeletingId(null);
     }
@@ -134,53 +121,33 @@ export default function HistoryPage() {
     }
   };
 
-  const handleSort = (field: 'createdAt' | 'clickCount') => {
-    if (sortBy === field) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortBy(field);
-      setSortOrder('desc');
-    }
-  };
-
-  const handleHealthCheck = async (id: string) => {
+  const handleDownloadQr = async (shortCode: string) => {
     try {
-      setCheckingHealthId(id);
-      const response = await fetch(`/api/urls/${id}/health`, {
-        method: 'POST',
+      const shortUrl = `${window.location.origin}/${shortCode}`;
+      const qrDataUrl = await QRCode.toDataURL(shortUrl, {
+        width: 512,
+        margin: 2,
+        color: {
+          dark: '#1e3a8a',
+          light: '#ffffff',
+        },
       });
 
-      if (!response.ok) {
-        throw new Error('Health check failed');
-      }
-
-      const data = await response.json();
-
-      // Update the URL in the list with new health data
-      setUrls(urls.map(url =>
-        url._id === id
-          ? {
-            ...url,
-            healthStatus: data.healthStatus,
-            lastHealthCheckAt: data.lastHealthCheckAt,
-            lastHttpStatus: data.lastHttpStatus,
-            healthChecksTotal: data.healthChecksTotal,
-            healthChecksPassed: data.healthChecksPassed,
-          }
-          : url
-      ));
-
-      toast.success(`Health check complete: ${data.healthStatus.toUpperCase()}`);
+      const link = document.createElement('a');
+      link.href = qrDataUrl;
+      link.download = `qr-code-${shortCode}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      toast.success('QR code downloaded!');
     } catch {
-      toast.error('Failed to check health');
-    } finally {
-      setCheckingHealthId(null);
+      toast.error('Failed to download QR code');
     }
   };
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen gradient-bg">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <Navigation />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
@@ -193,305 +160,252 @@ export default function HistoryPage() {
     return null;
   }
 
+  const displayData = activeTab === 'links' ? urls : qrCodes;
+
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navigation />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-secondary-900 dark:text-white mb-2">URL History</h1>
-          <p className="text-secondary-600 dark:text-gray-300">Manage and track your shortened URLs</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Dashboard</h1>
+          <p className="text-gray-600 dark:text-gray-400">Manage your shortened links and QR codes</p>
         </div>
 
+        {/* Stats Cards */}
         <div className="grid gap-4 sm:grid-cols-3 mb-6">
-          <div className="card stat-card">
-            <p className="text-sm text-secondary-600 dark:text-gray-300">Active links</p>
-            <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalLinks}</p>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <p className="text-sm text-gray-600 dark:text-gray-400">Shortened Links</p>
+            <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{stats.totalLinks}</p>
           </div>
-          <div className="card stat-card">
-            <p className="text-sm text-secondary-600 dark:text-gray-300">Total clicks</p>
-            <p className="mt-2 text-2xl font-bold text-secondary-900 dark:text-white">{stats.totalClicks}</p>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <p className="text-sm text-gray-600 dark:text-gray-400">Total Clicks</p>
+            <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{stats.totalClicks}</p>
           </div>
-          <div className="card stat-card">
-            <p className="text-sm text-secondary-600 dark:text-gray-300">Top link</p>
-            {stats.topLink ? (
-              <p className="mt-2 text-sm font-medium text-accent-400">
-                /{stats.topLink.shortCode} · {stats.topLink.clickCount} clicks
-              </p>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+            <p className="text-sm text-gray-600 dark:text-gray-400">QR Codes</p>
+            <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{stats.totalQrCodes}</p>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+          <div className="border-b border-gray-200 dark:border-gray-700">
+            <div className="flex">
+              <button
+                onClick={() => setActiveTab('links')}
+                className={`px-6 py-4 font-medium text-sm border-b-2 transition-colors ${activeTab === 'links'
+                    ? 'border-primary-500 text-primary-600 dark:text-primary-400'
+                    : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  }`}
+              >
+                Shortened Links ({stats.totalLinks})
+              </button>
+              <button
+                onClick={() => setActiveTab('qrcodes')}
+                className={`px-6 py-4 font-medium text-sm border-b-2 transition-colors ${activeTab === 'qrcodes'
+                    ? 'border-primary-500 text-primary-600 dark:text-primary-400'
+                    : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  }`}
+              >
+                QR Codes ({stats.totalQrCodes})
+              </button>
+            </div>
+          </div>
+
+          <div className="p-6">
+            {loading ? (
+              <div className="flex items-center justify-center py-12">
+                <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
+              </div>
+            ) : displayData.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-gray-600 dark:text-gray-400 mb-2">
+                  {activeTab === 'links' ? 'No shortened links yet' : 'No QR codes yet'}
+                </p>
+                <p className="text-sm text-gray-500 dark:text-gray-500">
+                  {activeTab === 'links'
+                    ? 'Create your first shortened link on the home page'
+                    : 'Generate your first QR code on the home page'}
+                </p>
+              </div>
+            ) : activeTab === 'links' ? (
+              /* Shortened Links List */
+              <div className="space-y-3">
+                {displayData.map((url) => (
+                  <div
+                    key={url._id}
+                    className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
+                  >
+                    <div className="flex-1 min-w-0 mr-4">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-mono text-sm font-medium text-primary-600 dark:text-primary-400">
+                          /{url.shortCode}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                          {url.clickCount} {url.clickCount === 1 ? 'click' : 'clicks'}
+                        </span>
+                      </div>
+                      <p className="text-sm text-gray-600 dark:text-gray-300 truncate" title={url.originalUrl}>
+                        {url.originalUrl}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                        Created {formatDate(url.createdAt)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleCopy(url.shortCode)}
+                        className="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors rounded"
+                        title="Copy link"
+                      >
+                        <Copy size={18} />
+                      </button>
+                      <a
+                        href={url.originalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors rounded"
+                        title="Open original URL"
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                      <button
+                        onClick={() => setShowQrModal(`${window.location.origin}/${url.shortCode}`)}
+                        className="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors rounded"
+                        title="Show QR code"
+                      >
+                        <QrCodeIcon size={18} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(url._id)}
+                        disabled={deletingId === url._id}
+                        className="p-2 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-colors rounded disabled:opacity-50"
+                        title="Delete"
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : (
-              <p className="mt-2 text-sm text-secondary-500 dark:text-gray-400">No links yet</p>
+              /* QR Codes Grid */
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {displayData.map((qr) => (
+                  <div
+                    key={qr._id}
+                    className="bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 p-4 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
+                  >
+                    <div className="aspect-square bg-white rounded-lg mb-3 flex items-center justify-center">
+                      <QRCodePreview shortCode={qr.shortCode} />
+                    </div>
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-mono text-sm font-medium text-primary-600 dark:text-primary-400 truncate">
+                          /{qr.shortCode}
+                        </p>
+                        <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                          {qr.clickCount} {qr.clickCount === 1 ? 'scan' : 'scans'}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => handleCopy(qr.shortCode)}
+                          className="flex-1 btn-secondary text-xs py-2 flex items-center justify-center gap-1"
+                          title="Copy link"
+                        >
+                          <Copy size={14} />
+                          Copy
+                        </button>
+                        <button
+                          onClick={() => handleDownloadQr(qr.shortCode)}
+                          className="flex-1 btn-secondary text-xs py-2 flex items-center justify-center gap-1"
+                          title="Download QR"
+                        >
+                          <Download size={14} />
+                          Download
+                        </button>
+                        <button
+                          onClick={() => setViewingUrl(qr)}
+                          className="btn-secondary text-xs py-2 px-3 flex items-center justify-center"
+                          title="View URL"
+                        >
+                          <Eye size={14} />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(qr._id)}
+                          disabled={deletingId === qr._id}
+                          className="btn-secondary text-xs py-2 px-3 flex items-center justify-center hover:!text-red-600 dark:hover:!text-red-400 disabled:opacity-50"
+                          title="Delete"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         </div>
+      </div>
 
-        {/* Search and Filters */}
-        <div className="card mb-6">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary-400 dark:text-gray-500" size={20} />
-              <input
-                type="text"
-                placeholder="Search URLs..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="input-field pl-10"
-              />
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => handleSort('createdAt')}
-                className={`btn-secondary flex items-center space-x-2 ${sortBy === 'createdAt' ? '!bg-accent-100 !text-accent-700 dark:!bg-accent-50/20 dark:!text-accent-300' : ''
-                  }`}
-              >
-                <Calendar size={16} />
-                <span>Date</span>
-                <ArrowUpDown size={14} />
-              </button>
-              <button
-                onClick={() => handleSort('clickCount')}
-                className={`btn-secondary flex items-center space-x-2 ${sortBy === 'clickCount' ? '!bg-accent-100 !text-accent-700 dark:!bg-accent-50/20 dark:!text-accent-300' : ''
-                  }`}
-              >
-                <BarChart3 size={16} />
-                <span>Clicks</span>
-                <ArrowUpDown size={14} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* URLs Table */}
-        <div className="card">
-          {loading ? (
-            <div className="flex items-center justify-center py-12">
-              <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
-            </div>
-          ) : urls.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">No URLs found</p>
-              <p className="text-sm text-secondary-500 dark:text-gray-400">
-                {searchTerm ? 'Try adjusting your search terms' : 'Start by creating your first shortened URL'}
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="relative overflow-x-auto">
-                <table className="w-full" style={{ minWidth: '900px' }}>
-                  <thead>
-                    <tr className="border-b border-secondary-200 dark:border-gray-600 bg-secondary-50 dark:bg-gray-800">
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300" style={{ width: '35%' }}>Original URL</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '20%' }}>Short Code</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '10%' }}>Clicks</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '10%' }}>Status</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '12%' }}>Created</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '13%' }}>Last Clicked</th>
-                      <th className="text-left py-3 px-4 font-semibold text-secondary-700 dark:text-gray-300 whitespace-nowrap" style={{ width: '10%' }}>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {urls.map((url) => (
-                      <tr key={url._id} className="border-b border-secondary-100 dark:border-gray-700 hover:bg-secondary-50 dark:hover:bg-gray-700">
-                        <td className="py-3 px-4">
-                          <div className="flex items-center space-x-2">
-                            <a
-                              href={url.originalUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary-600 dark:text-primary-400 hover:underline flex-shrink-0"
-                              title={url.originalUrl}
-                              aria-label={`Open original URL for ${url.shortCode}`}
-                            >
-                              <ExternalLink size={16} />
-                            </a>
-                            <p
-                              className="text-secondary-900 dark:text-white font-medium truncate"
-                              title={url.originalUrl}
-                            >
-                              {url.originalUrl}
-                            </p>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4">
-                          <div className="flex items-center space-x-2 whitespace-nowrap">
-                            <span
-                              className="text-secondary-900 dark:text-white font-mono text-sm truncate"
-                              title={`${window.location.origin}/${url.shortCode}`}
-                            >
-                              {url.shortCode}
-                            </span>
-                            <button
-                              onClick={() => handleCopy(url.shortCode)}
-                              aria-label={`Copy short link ${url.shortCode}`}
-                              className="text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors flex-shrink-0"
-                            >
-                              <Copy size={16} />
-                            </button>
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <span className="text-secondary-900 dark:text-white font-medium">
-                            {url.clickCount}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <div className="flex items-center gap-2">
-                            {url.healthStatus && url.healthStatus !== 'unknown' ? (
-                              <div className="flex flex-col">
-                                <div className="flex items-center gap-1">
-                                  <span
-                                    className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${url.healthStatus === 'up'
-                                        ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                                        : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
-                                      }`}
-                                  >
-                                    {url.healthStatus === 'up' ? '✓ Up' : '✗ Down'}
-                                  </span>
-                                  <button
-                                    onClick={() => handleHealthCheck(url._id)}
-                                    disabled={checkingHealthId === url._id}
-                                    className="text-secondary-400 hover:text-secondary-600 dark:hover:text-gray-300 transition-colors disabled:opacity-50"
-                                    title="Check health"
-                                    aria-label="Check health"
-                                  >
-                                    <Activity size={14} />
-                                  </button>
-                                </div>
-                                {url.healthChecksTotal !== undefined && url.healthChecksTotal > 0 && (
-                                  <span className="text-xs text-secondary-500 dark:text-gray-400 mt-0.5">
-                                    {Math.round((url.healthChecksPassed! / url.healthChecksTotal) * 1000) / 10}% uptime
-                                  </span>
-                                )}
-                              </div>
-                            ) : (
-                              <button
-                                onClick={() => handleHealthCheck(url._id)}
-                                disabled={checkingHealthId === url._id}
-                                className="btn-secondary text-xs py-1 px-2 disabled:opacity-50"
-                              >
-                                {checkingHealthId === url._id ? 'Checking...' : 'Check'}
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <span className="text-secondary-600 dark:text-gray-300 text-sm" title={new Date(url.createdAt).toLocaleString()}>
-                            {formatDate(url.createdAt)}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <span className="text-secondary-600 dark:text-gray-300 text-sm" title={url.lastAccessed ? new Date(url.lastAccessed).toLocaleString() : 'Never'}>
-                            {url.lastAccessed ? formatDate(url.lastAccessed) : 'Never'}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap">
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => setClickLogUrl(url)}
-                              aria-label={`View clicks for ${url.shortCode}`}
-                              className="text-secondary-600 hover:text-secondary-800 dark:text-gray-400 dark:hover:text-gray-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-500 rounded"
-                              title="View clicks"
-                            >
-                              <Eye size={16} />
-                            </button>
-                            <button
-                              onClick={() => setQrCodeUrl(`${window.location.origin}/${url.shortCode}`)}
-                              aria-label={`Show QR code for ${url.shortCode}`}
-                              className="text-primary-600 hover:text-primary-800 dark:text-primary-400 dark:hover:text-primary-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded"
-                              title="Show QR code"
-                            >
-                              <QrCode size={16} />
-                            </button>
-                            <button
-                              onClick={() => handleDelete(url._id)}
-                              disabled={deletingId === url._id}
-                              aria-label={`Delete ${url.shortCode}`}
-                              className="text-accent-600 hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300 transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 rounded"
-                              title="Delete URL"
-                            >
-                              <Trash2 size={16} />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex justify-center items-center space-x-2 mt-6 pt-6 border-t border-secondary-200 dark:border-gray-600">
-                  <button
-                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                    disabled={currentPage === 1}
-                    className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    <ChevronLeft size={16} aria-hidden="true" />
-                    Previous
-                  </button>
-                  <span className="text-secondary-600 dark:text-gray-300">
-                    Page {currentPage} of {totalPages}
-                  </span>
-                  <button
-                    onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                    disabled={currentPage === totalPages}
-                    className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    Next
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      </div>`n      `n      <Footer />
+      <Footer />
 
       {/* QR Code Modal */}
-      {qrCodeUrl && (
+      {showQrModal && (
         <QrCodeComponent
-          value={qrCodeUrl}
-          onClose={() => setQrCodeUrl(null)}
+          value={showQrModal}
+          onClose={() => setShowQrModal(null)}
         />
       )}
 
-      {/* Click Log Modal */}
-      {clickLogUrl && (
+      {/* View URL Modal */}
+      {viewingUrl && (
         <div
           className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
-          onClick={() => setClickLogUrl(null)}
+          onClick={() => setViewingUrl(null)}
         >
           <div
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 max-w-2xl w-full max-h-[80vh] flex flex-col"
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 max-w-md w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between mb-4 pb-4 border-b border-secondary-200 dark:border-gray-700">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Original URL
+            </h3>
+            <div className="space-y-3">
               <div>
-                <h3 className="text-lg font-semibold text-secondary-900 dark:text-white">Click Analytics</h3>
-                <p className="text-sm text-secondary-600 dark:text-gray-300 mt-1">/{clickLogUrl.shortCode}</p>
+                <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                  Short Code
+                </label>
+                <p className="text-sm font-mono text-primary-600 dark:text-primary-400">
+                  /{viewingUrl.shortCode}
+                </p>
               </div>
-              <button onClick={() => setClickLogUrl(null)} className="text-secondary-400 hover:text-secondary-600 dark:hover:text-gray-300 transition-colors" aria-label="Close click log modal"><X size={20} /></button>
+              <div>
+                <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                  Original URL
+                </label>
+                <p className="text-sm text-gray-900 dark:text-white break-all">
+                  {viewingUrl.originalUrl}
+                </p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                  Stats
+                </label>
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  {viewingUrl.clickCount} {viewingUrl.clickCount === 1 ? 'scan' : 'scans'} · Created {formatDate(viewingUrl.createdAt)}
+                </p>
+              </div>
             </div>
-            <div className="flex-1 overflow-y-auto">
-              {!clickLogUrl.clicks || clickLogUrl.clicks.length === 0 ? (
-                <div className="text-center py-12"><Eye size={48} className="mx-auto text-secondary-300 dark:text-gray-600 mb-3" /><p className="text-secondary-600 dark:text-gray-300">No clicks yet</p><p className="text-sm text-secondary-500 dark:text-gray-400 mt-1">Share your link to start tracking clicks</p></div>
-              ) : (
-                <div className="space-y-2">
-                  {clickLogUrl.clicks.map((click, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-secondary-50 dark:bg-gray-700 rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center"><span className="text-sm font-semibold text-primary-700 dark:text-primary-300">{click.country}</span></div>
-                        <div><p className="text-sm font-medium text-secondary-900 dark:text-white">{click.country === "Unknown" ? "Unknown Location" : click.country}</p><p className="text-xs text-secondary-500 dark:text-gray-400">{new Date(click.clickedAt).toLocaleString()}</p></div>
-                      </div>
-                      <div className="text-xs text-secondary-500 dark:text-gray-400">#{clickLogUrl.clicks!.length - index}</div>
-                    </div>
-                  )).reverse()}
-                </div>
-              )}
-            </div>
-            {clickLogUrl.clicks && clickLogUrl.clicks.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-secondary-200 dark:border-gray-700"><p className="text-sm text-secondary-600 dark:text-gray-300 text-center">Showing {clickLogUrl.clicks.length} most recent {clickLogUrl.clicks.length === 1 ? "click" : "clicks"}{clickLogUrl.clicks.length === 50 && " (max 50)"}</p></div>
-            )}
+            <button
+              onClick={() => setViewingUrl(null)}
+              className="mt-4 w-full btn-secondary"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}
@@ -499,3 +413,44 @@ export default function HistoryPage() {
   );
 }
 
+// QR Code Preview Component
+function QRCodePreview({ shortCode }: { shortCode: string }) {
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
+
+  useEffect(() => {
+    const generateQr = async () => {
+      try {
+        const shortUrl = `${window.location.origin}/${shortCode}`;
+        const dataUrl = await QRCode.toDataURL(shortUrl, {
+          width: 200,
+          margin: 1,
+          color: {
+            dark: '#1e3a8a',
+            light: '#ffffff',
+          },
+        });
+        setQrDataUrl(dataUrl);
+      } catch (error) {
+        console.error('Error generating QR code:', error);
+      }
+    };
+
+    void generateQr();
+  }, [shortCode]);
+
+  if (!qrDataUrl) {
+    return (
+      <div className="w-32 h-32 flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={qrDataUrl}
+      alt={`QR Code for ${shortCode}`}
+      className="w-full h-full object-contain p-2"
+    />
+  );
+}
