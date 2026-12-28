@@ -4,153 +4,113 @@ import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, MessageCircle, ArrowLeft } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 
 interface FAQItem {
   question: string;
-  answer: string;
+  answer: React.ReactNode;
 }
 
 const faqData: FAQItem[] = [
   {
-    question: "What is SimpLinks?",
-    answer: "SimpLinks is a URL shortening service that transforms long, unwieldy URLs into short, memorable links. It's designed to make sharing links easier and more efficient across all platforms."
+    question: 'What does SimpLinks do?',
+    answer: 'SimpLinks creates short links that redirect to a destination URL. You can also create QR codes for links.',
   },
   {
-    question: "How does URL shortening work?",
-    answer: "When you submit a long URL, our system generates a unique short code (6-8 characters) and creates a mapping between your original URL and the short code. When someone visits the shortened URL, they're automatically redirected to the original destination."
+    question: 'Do I need an account?',
+    answer: 'No. You can create a link without signing in. Sign in if you want to keep and manage your link history.',
   },
   {
-    question: "Are my shortened URLs permanent?",
-    answer: "Yes, your shortened URLs are permanent and will continue to work as long as the original destination URL remains active. We maintain a 99.9% uptime guarantee for our service."
+    question: 'Do short links need a custom alias?',
+    answer: 'Yes. Enter an alias to create a short link. Aliases can contain letters, numbers, underscores, and hyphens, and must be available.',
   },
   {
-    question: "Is SimpLinks free to use?",
-    answer: "Yes, SimpLinks is completely free to use! You can create unlimited shortened URLs without any cost. We also offer premium features for power users and businesses."
+    question: 'Can I create a QR code without an alias?',
+    answer: 'Yes. An alias is optional when creating a QR code. If you leave it blank, SimpLinks creates a short code for its destination.',
   },
   {
-    question: "Do I need to create an account?",
-    answer: "No, you can use SimpLinks without creating an account. However, signing up allows you to save your URLs, track analytics, and manage your link history."
+    question: 'How often can I create links?',
+    answer: 'Requests from signed-out visitors are limited to one creation per minute. Signed-in requests are not subject to that application limit.',
   },
   {
-    question: "Can I track clicks on my shortened URLs?",
-    answer: "Yes! When you're signed in, your history shows total active links, total clicks, your most-clicked link, per-link click counts, creation dates, and last-clicked times."
+    question: 'Do links expire?',
+    answer: 'SimpLinks does not currently set an automatic expiration date. A link stops working if it is deleted or becomes inactive.',
   },
   {
-    question: "Are there any rate limits?",
-    answer: "Non-authenticated users have a rate limit of one URL per minute to prevent abuse. Authenticated users have unlimited access to create URLs."
+    question: 'Can I see link activity?',
+    answer: 'When signed in, the dashboard shows links you own and their recorded click counts. QR codes and short links are listed separately.',
   },
   {
-    question: "Can I delete my shortened URLs?",
-    answer: "Yes, if you're signed in, you can delete any URLs you've created from your history page. Deleted URLs will no longer redirect to the original destination."
+    question: 'Can I change or delete an alias?',
+    answer: 'Aliases cannot currently be edited after a link is created. Signed-in users can delete their own links from the dashboard.',
   },
   {
-    question: "Is SimpLinks secure?",
-    answer: "Absolutely! We use enterprise-grade security measures to protect your data. All URLs are encrypted, and we don't store any personal information beyond what's necessary for the service."
+    question: 'What URLs are supported?',
+    answer: 'Only complete http:// and https:// URLs are accepted as destinations.',
   },
-  {
-    question: "What happens if the original URL is broken?",
-    answer: "If the original URL becomes unavailable, visitors to your shortened link will see an error page. We recommend regularly checking your links to ensure they're still working."
-  },
-  {
-    question: "Can I customize my short URLs?",
-    answer: "Currently, we generate random short codes for all URLs. Custom short codes are a feature we're working on for future releases."
-  },
-  {
-    question: "How long are the shortened URLs?",
-    answer: "Our shortened URLs are typically 6-8 characters long, making them much shorter and easier to share than the original URLs."
-  }
 ];
 
 export default function FAQPage() {
   const [openItems, setOpenItems] = useState<number[]>([]);
 
   const toggleItem = (index: number) => {
-    setOpenItems(prev => 
-      prev.includes(index) 
-        ? prev.filter(i => i !== index)
-        : [...prev, index]
+    setOpenItems((previous) =>
+      previous.includes(index) ? previous.filter((item) => item !== index) : [...previous, index],
     );
   };
 
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="min-h-screen flex flex-col">
       <Navigation />
-      
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Hero Section */}
-        <div className="text-center mb-10 sm:mb-16">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-secondary-900 dark:text-white mb-6">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-xl text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Find answers to common questions about SimpLinks and URL shortening.
-          </p>
-        </div>
+      <main id="main-content" className="site-main site-container faq-page">
+        <header className="editorial-heading">
+          <h1 className="page-heading">Frequently asked questions</h1>
+          <p className="page-intro">How short links, aliases, QR codes, and accounts work.</p>
+        </header>
 
-        {/* FAQ Section */}
-        <div className="space-y-4 mb-12">
-          {faqData.map((item, index) => (
-            <div key={index} className="card motion-safe:animate-fade-in">
-              <button
-                onClick={() => toggleItem(index)}
-                aria-expanded={openItems.includes(index)}
-                className="w-full flex items-center justify-between text-left"
-              >
-                <h3 className="text-lg font-semibold text-secondary-900 dark:text-white pr-4">
-                  {item.question}
-                </h3>
-                <span className="transform transition-transform duration-[420ms]">
-                  {openItems.includes(index) ? (
-                    <ChevronUp className="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0" />
-                  )}
-                </span>
-              </button>
-              <div
-                className={`overflow-hidden transition-all duration-[420ms] ease-in-out ${
-                  openItems.includes(index) ? 'max-h-[60rem]' : 'max-h-0'
-                }`}
-              >
-                <div className="mt-4 pt-4 border-t border-secondary-200 dark:border-gray-600">
-                  <p className="text-secondary-600 dark:text-gray-300 leading-relaxed">
-                    {item.answer}
-                  </p>
+        <div className="faq-list">
+          {faqData.map((item, index) => {
+            const isOpen = openItems.includes(index);
+            const panelId = `faq-answer-${index}`;
+            return (
+              <section className="faq-item" key={item.question}>
+                <h2 className="faq-question">
+                  <button
+                    type="button"
+                    id={`faq-question-${index}`}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleItem(index)}
+                  >
+                    <span>{item.question}</span>
+                    <ChevronDown className={isOpen ? 'faq-chevron is-open' : 'faq-chevron'} size={19} aria-hidden="true" />
+                  </button>
+                </h2>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={`faq-question-${index}`}
+                  hidden={!isOpen}
+                  className="faq-answer"
+                >
+                  <p>{item.answer}</p>
                 </div>
-              </div>
-            </div>
-          ))}
+              </section>
+            );
+          })}
         </div>
 
-        {/* Contact Section */}
-        <div className="card text-center">
-          <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">
-            Still Have Questions?
-          </h2>
-          <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            Can't find what you're looking for? Our support team is here to help.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="btn-primary inline-flex items-center justify-center gap-2"
-            >
-              <MessageCircle className="w-4 h-4 mr-2" />
-              Contact Support
-            </Link>
-            <Link
-              href="/"
-              className="btn-secondary inline-flex items-center justify-center gap-2"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
-            </Link>
+        <section className="faq-contact">
+          <div>
+            <h2>Need more help?</h2>
+            <p className="page-intro">Reach out by email. There is no contact form or ticket account.</p>
           </div>
-        </div>
-      </div>
-      
+          <Link href="/contact" className="btn-primary">
+            <MessageCircle size={16} aria-hidden="true" /> Contact support
+          </Link>
+        </section>
+      </main>
       <Footer />
     </div>
   );
-} 
+}

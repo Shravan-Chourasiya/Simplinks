@@ -1,14 +1,19 @@
+import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
+export const metadata: Metadata = {
+  title: 'Terms of service',
+};
+
 export default function TermsPage() {
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="min-h-screen flex flex-col">
       <Navigation />
       
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <main id="main-content" className="site-main max-w-4xl mx-auto px-4 py-12">
         <div className="card">
           <h1 className="text-3xl font-bold text-secondary-900 dark:text-white mb-8">
             Terms of Service
@@ -137,7 +142,7 @@ export default function TermsPage() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
       
       <Footer />
     </div>

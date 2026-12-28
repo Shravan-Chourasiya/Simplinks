@@ -1,159 +1,62 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import Link from 'next/link';
-import { CheckCircle, Users, Globe, Shield, ArrowRight, Link as LinkIcon } from 'lucide-react';
+import { Link as LinkIcon, QrCode } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'What SimpLinks does and how to use it.',
+};
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="min-h-screen flex flex-col">
       <Navigation />
-      
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-secondary-900 dark:text-white mb-6">
-            About SimpLinks
-          </h1>
-          <p className="text-xl text-secondary-600 dark:text-gray-300 max-w-2xl mx-auto">
-            We're on a mission to make the web more accessible by creating simple, 
-            reliable, and secure URL shortening solutions.
+      <main id="main-content" className="site-main site-container editorial-page">
+        <header className="editorial-heading">
+          <h1 className="page-heading">About SimpLinks</h1>
+          <p className="page-intro">
+            SimpLinks is a straightforward tool for creating short links and QR codes.
           </p>
-        </div>
+        </header>
 
-        {/* Mission Section */}
-        <div className="card mb-12">
-          <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">Our Mission</h2>
-          <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            At SimpLinks, we believe that sharing information should be effortless.
-            Our platform transforms long, unwieldy URLs into short, memorable links 
-            that are easy to share across all your favorite platforms.
+        <section className="editorial-section">
+          <h2>Make a link easier to share</h2>
+          <p>
+            Add a destination URL and choose an alias to create a short link. You can also create a QR
+            code for a destination and download or share it. There is no need to create an account to
+            get started; signing in lets you manage your saved links and see their recorded clicks.
           </p>
-          <p className="text-secondary-600 dark:text-gray-300">
-            Whether you're a social media influencer, a business professional, or 
-            just someone who wants to share links more efficiently, SimpLinks provides
-            the tools you need to make your links work harder for you.
-          </p>
-        </div>
+        </section>
 
-        {/* Features Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="card">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-300/20 rounded-lg flex items-center justify-center mr-4">
-                <Globe className="w-6 h-6 shrink-0 text-primary-600 dark:text-primary-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-secondary-900 dark:text-white">Global Reach</h3>
-            </div>
-            <p className="text-secondary-600 dark:text-gray-300">
-              Our infrastructure spans the globe, ensuring fast and reliable 
-              service for users worldwide, 24/7.
-            </p>
-          </div>
-
-          <div className="card">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-300/20 rounded-lg flex items-center justify-center mr-4">
-                <Shield className="w-6 h-6 shrink-0 text-primary-600 dark:text-primary-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-secondary-900 dark:text-white">Enterprise Security</h3>
-            </div>
-            <p className="text-secondary-600 dark:text-gray-300">
-              Your links and data are protected with industry-leading security 
-              measures and privacy controls.
-            </p>
-          </div>
-
-          <div className="card">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-300/20 rounded-lg flex items-center justify-center mr-4">
-                <Users className="w-6 h-6 shrink-0 text-primary-600 dark:text-primary-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-secondary-900 dark:text-white">User-First Design</h3>
-            </div>
-            <p className="text-secondary-600 dark:text-gray-300">
-              Every feature is designed with our users in mind, ensuring an 
-              intuitive and enjoyable experience.
-            </p>
-          </div>
-
-          <div className="card">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-primary-100 dark:bg-primary-300/20 rounded-lg flex items-center justify-center mr-4">
-                <CheckCircle className="w-6 h-6 shrink-0 text-primary-600 dark:text-primary-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-secondary-900 dark:text-white">Reliable Service</h3>
-            </div>
-            <p className="text-secondary-600 dark:text-gray-300">
-              With 99.9% uptime and redundant systems, your links will always 
-              be available when you need them.
-            </p>
-          </div>
-        </div>
-
-        {/* Stats Section */}
-        <div className="card mb-12">
-          <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-8 text-center">
-            SimpLinks by the Numbers
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8 text-center">
+        <section className="editorial-section editorial-feature-list" aria-label="SimpLinks features">
+          <div className="editorial-feature">
+            <LinkIcon size={20} aria-hidden="true" />
             <div>
-              <div className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">10M+</div>
-              <div className="text-secondary-600 dark:text-gray-300">Links Created</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">500K+</div>
-              <div className="text-secondary-600 dark:text-gray-300">Active Users</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-primary-600 dark:text-primary-400 mb-2">99.9%</div>
-              <div className="text-secondary-600 dark:text-gray-300">Uptime</div>
+              <h2>Short links</h2>
+              <p>Choose an alias using letters, numbers, underscores, and hyphens.</p>
             </div>
           </div>
-        </div>
-
-        {/* Team Section */}
-        <div className="card mb-12">
-          <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-6">Our Team</h2>
-          <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            SimpLinks is built by a passionate team of developers, designers, and
-            product specialists who are committed to creating the best URL shortening 
-            experience possible.
-          </p>
-          <p className="text-secondary-600 dark:text-gray-300">
-            We're constantly innovating and improving our platform based on user 
-            feedback and the latest technology trends. Our goal is to make URL 
-            shortening as simple and powerful as possible.
-          </p>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">
-            Ready to Get Started?
-          </h2>
-          <p className="text-secondary-600 dark:text-gray-300 mb-6">
-            Join thousands of users who trust SimpLinks for their URL shortening needs.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/"
-              className="btn-primary inline-flex items-center justify-center gap-2"
-            >
-              <LinkIcon size={16} aria-hidden="true" />
-              Start Shortening URLs
-            </Link>
-            <Link
-              href="/faq"
-              className="btn-secondary btn-accent inline-flex items-center justify-center gap-2"
-            >
-              <ArrowRight size={16} aria-hidden="true" />
-              View FAQ
-            </Link>
+          <div className="editorial-feature">
+            <QrCode size={20} aria-hidden="true" />
+            <div>
+              <h2>QR codes</h2>
+              <p>Create a code for a link and save it as an image for sharing or printing.</p>
+            </div>
           </div>
-        </div>
-      </div>
-      
+        </section>
+
+        <section className="editorial-section">
+          <h2>Questions?</h2>
+          <p>For details about aliases, accounts, and link behavior, visit the FAQ or contact support.</p>
+          <div className="editorial-actions">
+            <Link href="/faq" className="btn-secondary">Read the FAQ</Link>
+            <Link href="/contact" className="btn-primary">Contact</Link>
+          </div>
+        </section>
+      </main>
       <Footer />
     </div>
   );
-} 
+}

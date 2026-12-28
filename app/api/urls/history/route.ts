@@ -22,6 +22,8 @@ export async function GET(request: NextRequest) {
 			requestedSortBy === "clickCount" ? "clickCount" : "createdAt";
 		const sortOrder = searchParams.get("sortOrder") || "desc";
 		const search = searchParams.get("search") || "";
+		const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		const isQrCode = searchParams.get("isQrCode");
 
 		// Validate parameters
 		if (page < 1 || limit < 1 || limit > 100) {
@@ -38,11 +40,16 @@ export async function GET(request: NextRequest) {
 		const query = {
 			userId,
 			isActive: true,
+			...(isQrCode === "true"
+				? { isQrCode: true }
+				: isQrCode === "false"
+					? { isQrCode: { $ne: true } }
+					: {}),
 			...(search
 				? {
 						$or: [
-							{ originalUrl: { $regex: search, $options: "i" } },
-							{ shortCode: { $regex: search, $options: "i" } },
+							{ originalUrl: { $regex: escapedSearch, $options: "i" } },
+							{ shortCode: { $regex: escapedSearch, $options: "i" } },
 						],
 					}
 				: {}),
@@ -61,11 +68,15 @@ export async function GET(request: NextRequest) {
 				.sort(sort)
 				.skip(skip)
 				.limit(limit)
-				.select("originalUrl shortCode clickCount createdAt lastAccessed clicks healthStatus lastHealthCheckAt lastHttpStatus healthChecksTotal healthChecksPassed")
+				.select("originalUrl shortCode clickCount createdAt lastAccessed isQrCode clicks healthStatus lastHealthCheckAt lastHttpStatus healthChecksTotal healthChecksPassed")
 				.lean(),
 			Url.countDocuments(query),
 			Url.aggregate<{
-				summary: { totalLinks: number; totalClicks: number }[];
+				summary: {
+					totalLinks: number;
+					totalQrCodes: number;
+					totalClicks: number;
+				}[];
 				topLink: {
 					originalUrl: string;
 					shortCode: string;
@@ -79,7 +90,16 @@ export async function GET(request: NextRequest) {
 							{
 								$group: {
 									_id: null,
-									totalLinks: { $sum: 1 },
+									totalLinks: {
+										$sum: {
+											$cond: [{ $ne: ["$isQrCode", true] }, 1, 0],
+										},
+									},
+									totalQrCodes: {
+										$sum: {
+											$cond: [{ $eq: ["$isQrCode", true] }, 1, 0],
+										},
+									},
 									totalClicks: { $sum: { $ifNull: ["$clickCount", 0] } },
 								},
 							},
@@ -105,6 +125,7 @@ export async function GET(request: NextRequest) {
 			urls,
 			stats: {
 				totalLinks: analytics?.summary[0]?.totalLinks ?? 0,
+				totalQrCodes: analytics?.summary[0]?.totalQrCodes ?? 0,
 				totalClicks: analytics?.summary[0]?.totalClicks ?? 0,
 				topLink: analytics?.topLink[0] ?? null,
 			},
