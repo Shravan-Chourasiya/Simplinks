@@ -225,13 +225,6 @@ a {
 	width: 32px;
 	height: 32px;
 	place-items: center;
-	border-radius: 6px;
-	background: var(--brand-color);
-	color: #fff;
-}
-
-.dark .brand-mark {
-	background: #28565c;
 }
 
 .nav-links,
@@ -1188,6 +1181,9 @@ a {
 
 .dashboard-table-wrap {
 	overflow-x: auto;
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	background: var(--surface);
 }
 
 .dashboard-table {
@@ -1204,6 +1200,15 @@ a {
 	color: var(--muted);
 	font-size: 12px;
 	font-weight: 600;
+	background: var(--surface);
+}
+
+.dashboard-table th:first-child {
+	border-top-left-radius: 7px;
+}
+
+.dashboard-table th:last-child {
+	border-top-right-radius: 7px;
 }
 
 .dashboard-table td {
@@ -1211,6 +1216,18 @@ a {
 	border-bottom: 1px solid var(--border-color);
 	padding: 8px 12px;
 	font-size: 13px;
+}
+
+.dashboard-table tr:last-child td {
+	border-bottom: none;
+}
+
+.dashboard-table tr:last-child td:first-child {
+	border-bottom-left-radius: 7px;
+}
+
+.dashboard-table tr:last-child td:last-child {
+	border-bottom-right-radius: 7px;
 }
 
 .dashboard-table th:first-child,
