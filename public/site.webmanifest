@@ -1,0 +1,17 @@
+{
+  "name": "SimpLinks",
+  "short_name": "SimpLinks",
+  "description": "Short links, simple sharing",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2D5F5D",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
