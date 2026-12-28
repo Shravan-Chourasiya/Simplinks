@@ -50,3 +50,5 @@ temp/
 
 # Clerk local configuration
 .clerk/
+commits.txt
+CHANGES.md
