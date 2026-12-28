@@ -11,21 +11,62 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function getSavedTheme(): Theme | null {
+  try {
+    const savedTheme = window.localStorage.getItem('simplinks-theme');
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+  } catch (error) {
+    console.warn('Theme preference storage is unavailable:', error);
+    return null;
+  }
+}
+
+function saveTheme(theme: Theme) {
+  try {
+    window.localStorage.setItem('simplinks-theme', theme);
+  } catch (error) {
+    console.error('Could not save the theme preference:', error);
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+      ? 'dark'
+      : 'light',
+  );
 
   useEffect(() => {
-    // Apply theme to document
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
+    const savedTheme = getSavedTheme();
+    const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = (nextTheme: Theme) => {
+      root.classList.toggle('dark', nextTheme === 'dark');
+      setTheme(nextTheme);
+    };
+
+    if (savedTheme) {
+      applyTheme(savedTheme);
     } else {
-      root.classList.remove('dark');
+      applyTheme(systemPreference.matches ? 'dark' : 'light');
     }
-  }, [theme]);
+
+    const handleSystemChange = (event: MediaQueryListEvent) => {
+      if (!getSavedTheme()) {
+        applyTheme(event.matches ? 'dark' : 'light');
+      }
+    };
+
+    systemPreference.addEventListener('change', handleSystemChange);
+    return () => systemPreference.removeEventListener('change', handleSystemChange);
+  }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    saveTheme(nextTheme);
+    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+    setTheme(nextTheme);
   };
 
   return (
@@ -41,4 +82,4 @@ export function useTheme() {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
   return context;
-} 
+}

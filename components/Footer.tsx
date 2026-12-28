@@ -1,22 +1,48 @@
+'use client';
+
+import { useUser } from '@clerk/nextjs';
+import Link from 'next/link';
+import { Link as LinkIcon } from 'lucide-react';
+
 export default function Footer() {
+  const { isSignedIn } = useUser();
+
   return (
-    <footer className="bg-white dark:bg-gray-800 border-t border-secondary-200 dark:border-gray-700 py-8 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <div className="flex items-center justify-center space-x-2 mb-2">
-            <div className="w-6 h-6 bg-primary-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">S</span>
-            </div>
-            <span className="text-lg font-bold text-secondary-900 dark:text-white">SimpLinks</span>
-          </div>
-          <p className="text-secondary-600 dark:text-gray-400 mb-4">
-            Create short, memorable links that work everywhere
+    <footer className="site-footer">
+      <div className="site-container footer-main">
+        <div className="footer-brand-block">
+          <Link href="/" className="brand footer-brand" aria-label="SimpLinks home">
+            <span className="brand-mark"><LinkIcon size={18} aria-hidden="true" /></span>
+            <span>SimpLinks</span>
+          </Link>
+          <p className="footer-brand-copy">
+            Make long links easier to share. Shorten a URL or create a QR code in one place.
           </p>
-          <p className="text-sm text-secondary-500 dark:text-gray-400">
-            © {new Date().getFullYear()} SimpLinks. All rights reserved.
-          </p>
+        </div>
+
+        <div>
+          <h2 className="footer-heading">Product</h2>
+          <nav className="footer-links" aria-label="Product links">
+            <Link href="/#shortener-form">Shorten a URL</Link>
+            <Link href="/#shortener-form">QR codes</Link>
+            {isSignedIn && <Link href="/history">Dashboard</Link>}
+          </nav>
+        </div>
+
+        <div>
+          <h2 className="footer-heading">Information</h2>
+          <nav className="footer-links" aria-label="Information links">
+            <Link href="/about">About</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <div className="site-container">
+          © {new Date().getFullYear()} SimpLinks. All rights reserved.
         </div>
       </div>
     </footer>
   );
-} 
+}

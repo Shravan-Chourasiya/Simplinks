@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Download, Copy, Share2, X } from 'lucide-react';
 import QRCode from 'qrcode';
 import { toast } from 'react-hot-toast';
+import { copyToClipboard } from '@/lib/utils';
 
 interface QrCodeProps {
   value: string;
@@ -14,6 +15,49 @@ interface QrCodeProps {
 export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [loading, setLoading] = useState(true);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    const dialog = document.getElementById('qr-dialog');
+    document.body.style.overflow = 'hidden';
+    dialog?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusable = dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, []);
 
   useEffect(() => {
     const generateQr = async () => {
@@ -23,7 +67,7 @@ export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
           width: 256,
           margin: 2,
           color: {
-            dark: '#1e3a8a', // Royal blue
+            dark: '#142829',
             light: '#ffffff',
           },
         });
@@ -54,12 +98,9 @@ export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      toast.success('URL copied to clipboard!');
-    } catch {
-      toast.error('Failed to copy URL');
-    }
+    const success = await copyToClipboard(value);
+    if (success) toast.success('URL copied to clipboard.');
+    else toast.error('Could not copy the URL.');
   };
 
   const handleShare = async () => {
@@ -85,21 +126,26 @@ export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+      className="dialog-backdrop"
       onClick={onClose}
     >
       <div
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 max-w-sm w-full"
+        id="qr-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-dialog-title"
+        tabIndex={-1}
+        className="dialog-panel"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-secondary-900 dark:text-white">
+          <h2 id="qr-dialog-title" className="dialog-title">
             QR Code
-          </h3>
+          </h2>
           <button
             onClick={onClose}
-            className="text-secondary-400 hover:text-secondary-600 dark:hover:text-gray-300 transition-colors"
+            className="icon-button"
             aria-label="Close QR code modal"
           >
             <X size={20} />
@@ -107,7 +153,7 @@ export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
         </div>
 
         {/* QR Code */}
-        <div className="flex justify-center mb-4 bg-white p-4 rounded-lg">
+        <div className="qr-image-wrap">
           {loading ? (
             <div className="w-64 h-64 flex items-center justify-center">
               <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
@@ -119,24 +165,24 @@ export default function QrCodeComponent({ value, onClose }: QrCodeProps) {
               width={256}
               height={256}
               unoptimized
-              className="rounded"
+              className="qr-image"
             />
           ) : (
-            <div className="w-64 h-64 flex items-center justify-center text-secondary-500">
+            <div className="qr-error">
               Failed to generate QR code
             </div>
           )}
         </div>
 
         {/* URL Display */}
-        <div className="mb-4 p-3 bg-secondary-50 dark:bg-gray-700 rounded-lg">
-          <p className="text-sm text-secondary-600 dark:text-gray-300 break-words text-center">
+        <div className="qr-url">
+          <p>
             {value}
           </p>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-2">
+        <div className="qr-actions">
           <button
             onClick={handleDownload}
             disabled={!qrDataUrl}
