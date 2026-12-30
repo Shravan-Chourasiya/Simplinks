@@ -18,6 +18,13 @@
 	--success: #226b4e;
 	--warning: #805b16;
 	--error: #a53d35;
+	--muted-color: var(--muted);
+	--selected-color: var(--selected);
+	--control-border-color: var(--control-border);
+	--danger-color: var(--error);
+	--logo-tile: #28565c;
+	--logo-ink: #fffdfa;
+	--logo-dot: #8cc5c6;
 	--color-cream: 242 239 232;
 	--color-ink: 32 45 46;
 	--color-white: 255 253 250;
@@ -80,6 +87,13 @@
 	--success: #86c9a8;
 	--warning: #e1bd73;
 	--error: #ed9990;
+	--muted-color: var(--muted);
+	--selected-color: var(--selected);
+	--control-border-color: var(--control-border);
+	--danger-color: var(--error);
+	--logo-tile: #8cc5c6;
+	--logo-ink: #122627;
+	--logo-dot: #28565c;
 	--color-cream: 18 28 29;
 	--color-ink: 237 242 239;
 	--color-white: 28 41 43;

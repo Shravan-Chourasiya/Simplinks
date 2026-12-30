@@ -2,7 +2,7 @@
 
 import { useUser } from '@clerk/nextjs';
 import Link from 'next/link';
-import { Link as LinkIcon } from 'lucide-react';
+import Logo from './Logo';
 
 export default function Footer() {
   const { isSignedIn } = useUser();
@@ -11,10 +11,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-container footer-main">
         <div className="footer-brand-block">
-          <Link href="/" className="brand footer-brand" aria-label="SimpLinks home">
-            <span className="brand-mark"><LinkIcon size={18} aria-hidden="true" /></span>
-            <span>SimpLinks</span>
-          </Link>
+          <Logo footer />
           <p className="footer-brand-copy">
             Make long links easier to share. Shorten a URL or create a QR code in one place.
           </p>

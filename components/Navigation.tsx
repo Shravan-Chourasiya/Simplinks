@@ -3,10 +3,10 @@
 import { UserButton, useUser } from '@clerk/nextjs';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from './ThemeProvider';
+import Logo from './Logo';
 
 const publicLinks = [
   { href: '/', label: 'Home' },
@@ -56,12 +56,7 @@ export default function Navigation() {
   return (
     <header className="site-nav">
       <div className="site-nav-inner">
-        <Link href="/" className="brand" aria-label="SimpLinks home">
-          <span className="brand-mark">
-            <Image src="/logo.svg" alt="" width={24} height={24} aria-hidden="true" priority />
-          </span>
-          <span>SimpLinks</span>
-        </Link>
+        <Logo />
 
         <nav className="nav-links desktop-links" aria-label="Main navigation">
           {renderLinks()}
