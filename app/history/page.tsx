@@ -325,7 +325,7 @@ export default function HistoryPage() {
         {/* Links and QR codes table */}
         <div className="card overflow-hidden p-0">
           <div
-            className="flex flex-col gap-3 border-b px-4 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+            className="flex flex-col gap-3 border-b px-4 pt-3 sm:flex-row sm:pt-4 sm:items-center sm:justify-between sm:gap-6 sm:px-5"
             style={{ borderColor: 'var(--border-color)' }}
           >
             <div className="flex gap-6" role="tablist" aria-label="Saved items">
@@ -335,7 +335,7 @@ export default function HistoryPage() {
                 id="tab-links"
                 aria-selected={activeTab === 'links'}
                 onClick={() => setActiveTab('links')}
-                className={`-mb-px border-b-2 pt-2 pb-3 text-sm font-semibold transition-colors ${activeTab === 'links'
+                className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${activeTab === 'links'
                   ? 'border-[var(--brand-color)] text-[var(--foreground-color)]'
                   : 'border-transparent text-[var(--muted-color)] hover:text-[var(--foreground-color)]'
                 }`}
@@ -348,7 +348,7 @@ export default function HistoryPage() {
                 id="tab-qrcodes"
                 aria-selected={activeTab === 'qrcodes'}
                 onClick={() => setActiveTab('qrcodes')}
-                className={`-mb-px border-b-2 pt-2 pb-3 text-sm font-semibold transition-colors ${activeTab === 'qrcodes'
+                className={`-mb-px border-b-2 pb-3 text-sm font-semibold transition-colors ${activeTab === 'qrcodes'
                   ? 'border-[var(--brand-color)] text-[var(--foreground-color)]'
                   : 'border-transparent text-[var(--muted-color)] hover:text-[var(--foreground-color)]'
                 }`}
