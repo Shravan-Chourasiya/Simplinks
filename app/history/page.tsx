@@ -323,7 +323,7 @@ export default function HistoryPage() {
         </div>
 
         {/* Links and QR codes table */}
-        <div className="card overflow-hidden" style={{ padding: 0 }}>
+        <div className="card overflow-hidden p-0">
           <div
             className="flex flex-col gap-3 border-b px-4 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
             style={{ borderColor: 'var(--border-color)' }}
@@ -372,7 +372,7 @@ export default function HistoryPage() {
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search alias or destination"
                   aria-label="Search alias or destination"
-                  className="input-field min-h-10 py-2 pl-9 text-sm" style={{ padding: '8px 12px 8px 36px', minHeight: 40 }}
+                  className="input-field min-h-10 py-2 pl-9 text-sm"
                 />
               </div>
               <div className="relative sm:w-40">
@@ -387,7 +387,7 @@ export default function HistoryPage() {
                   value={sortBy}
                   onChange={(event) => setSortBy(event.target.value as 'date' | 'clicks')}
                   aria-label="Sort items"
-                  className="input-field min-h-10 py-2 pl-9 text-sm" style={{ padding: '8px 12px 8px 36px', minHeight: 40 }}
+                  className="input-field min-h-10 py-2 pl-9 text-sm"
                 >
                   <option value="date">Newest first</option>
                   <option value="clicks">{isQrTab ? 'Most scans' : 'Most clicks'}</option>
@@ -570,7 +570,7 @@ export default function HistoryPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="view-url-title"
-            className="card p-6 max-w-md w-full shadow-2xl" style={{ padding: 24 }}
+            className="card p-6 max-w-md w-full shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 id="view-url-title" className="text-lg font-semibold mb-4">
