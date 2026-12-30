@@ -15,30 +15,30 @@ export default function PrivacyPage() {
       
       <main id="main-content" className="site-main max-w-4xl mx-auto px-4 py-12">
         <div className="card">
-          <h1 className="text-3xl font-bold text-secondary-900 dark:text-white mb-8">
+          <h1 className="text-3xl font-bold text-secondary-900 mb-8">
             Privacy Policy
           </h1>
           
           <div className="prose prose-secondary max-w-none">
-            <p className="text-secondary-600 dark:text-gray-300 mb-6">
+            <p className="text-secondary-600 mb-6">
               <strong>Last updated:</strong> November 2026
             </p>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 1. Information We Collect
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We collect information you provide directly to us, such as when you create an account, use our services, or contact us for support.
               </p>
-              <h3 className="text-lg font-semibold text-secondary-900 dark:text-white mb-2">Account Information:</h3>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-1">
+              <h3 className="text-lg font-semibold text-secondary-900 mb-2">Account Information:</h3>
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-1">
                 <li>Email address and authentication details (when you sign up)</li>
                 <li>Profile information you choose to provide</li>
                 <li>Account preferences and settings</li>
               </ul>
-              <h3 className="text-lg font-semibold text-secondary-900 dark:text-white mb-2">Usage Information:</h3>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-1">
+              <h3 className="text-lg font-semibold text-secondary-900 mb-2">Usage Information:</h3>
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-1">
                 <li>URLs you shorten and their associated short codes</li>
                 <li>Per-link click totals and last-accessed timestamps</li>
                 <li>Client IP addresses may be processed transiently to rate-limit anonymous link creation; they are not stored as link analytics</li>
@@ -47,13 +47,13 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 2. How We Use Your Information
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We use the information we collect to:
               </p>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-2">
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-2">
                 <li>Provide, maintain, and improve our URL shortening service</li>
                 <li>Process and store your shortened URLs</li>
                 <li>Track click analytics and provide usage statistics</li>
@@ -65,13 +65,13 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 3. Information Sharing
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We do not sell, trade, or otherwise transfer your personal information to third parties except in the following circumstances:
               </p>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-2">
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-2">
                 <li><strong>Service Providers:</strong> We may share information with trusted third-party service providers who assist us in operating our service</li>
                 <li><strong>Legal Requirements:</strong> We may disclose information if required by law or to protect our rights and safety</li>
                 <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, user information may be transferred</li>
@@ -80,13 +80,13 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 4. Data Security
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These measures include:
               </p>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-2">
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-2">
                 <li>Encryption of data in transit and at rest</li>
                 <li>Regular security assessments and updates</li>
                 <li>Access controls and authentication measures</li>
@@ -95,13 +95,13 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 5. Data Retention
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We retain your information for as long as necessary to provide our services and fulfill the purposes outlined in this policy. Specifically:
               </p>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-2">
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-2">
                 <li>Account information is retained while your account is active</li>
                 <li>Shortened URLs are retained until you delete them or your account is closed</li>
                 <li>Analytics data is retained for service improvement purposes</li>
@@ -110,13 +110,13 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 6. Your Rights
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 You have the following rights regarding your personal information:
               </p>
-              <ul className="list-disc list-inside text-secondary-600 dark:text-gray-300 mb-4 space-y-2">
+              <ul className="list-disc list-inside text-secondary-600 mb-4 space-y-2">
                 <li><strong>Access:</strong> Request access to your personal information</li>
                 <li><strong>Correction:</strong> Request correction of inaccurate information</li>
                 <li><strong>Deletion:</strong> Request deletion of your personal information</li>
@@ -126,45 +126,45 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 7. Cookies and Tracking
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We use cookies and similar tracking technologies to enhance your experience and collect usage information. You can control cookie settings through your browser preferences.
               </p>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 8. Children's Privacy
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 Our service is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you believe we have collected information from a child under 13, please contact us.
               </p>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 9. Changes to This Policy
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on this page and updating the "Last updated" date.
               </p>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">
+              <h2 className="text-xl font-semibold text-secondary-900 mb-4">
                 10. Contact Us
               </h2>
-              <p className="text-secondary-600 dark:text-gray-300 mb-4">
+              <p className="text-secondary-600 mb-4">
                 If you have any questions about this Privacy Policy or our data practices, please contact us at:
               </p>
-              <p className="text-secondary-600 dark:text-gray-300">
+              <p className="text-secondary-600">
                 Email: privacy@simplinks.app
               </p>
             </section>
 
-            <div className="border-t border-secondary-200 dark:border-gray-600 pt-6 mt-8">
+            <div className="border-t border-secondary-200 pt-6 mt-8">
               <Link
                 href="/"
                 className="btn-primary inline-flex items-center justify-center"

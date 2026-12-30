@@ -422,7 +422,7 @@ export default function HistoryPage() {
                     <col className="w-[22%]" />
                     <col />
                     <col className="w-24" />
-                    <col className="w-52" />
+                    <col className="w-48 lg:w-64" />
                     <col className="w-44" />
                   </colgroup>
                   <thead>
@@ -469,7 +469,7 @@ export default function HistoryPage() {
                           </a>
                         </td>
                         <td className="h-14 px-5 text-right tabular-nums">{item.clickCount}</td>
-                        <td className="h-14 overflow-hidden px-5 text-[13px] whitespace-nowrap" style={{ color: 'var(--muted-color)' }}>
+                        <td className="h-14 overflow-hidden px-5 text-xs whitespace-nowrap" title={formatDate(item.createdAt)} style={{ color: 'var(--muted-color)' }}>
                           {formatDate(item.createdAt)}
                         </td>
                         <td className="h-14 px-3">

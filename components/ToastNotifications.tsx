@@ -40,7 +40,7 @@ export default function ToastNotifications() {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => toast.dismiss(toastItem.id)}
-                className="ml-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded text-secondary-600 transition-colors hover:text-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 dark:text-gray-300 dark:hover:text-accent-400"
+                className="ml-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded text-[var(--muted-color)] transition-colors hover:text-[var(--brand-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-color)]"
               >
                 <X size={16} aria-hidden="true" />
               </button>

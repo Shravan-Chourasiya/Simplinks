@@ -18,6 +18,7 @@
 	--success: #226b4e;
 	--warning: #805b16;
 	--error: #a53d35;
+	--surface-color: var(--surface);
 	--muted-color: var(--muted);
 	--selected-color: var(--selected);
 	--control-border-color: var(--control-border);
@@ -87,6 +88,7 @@
 	--success: #86c9a8;
 	--warning: #e1bd73;
 	--error: #ed9990;
+	--surface-color: var(--surface);
 	--muted-color: var(--muted);
 	--selected-color: var(--selected);
 	--control-border-color: var(--control-border);
@@ -140,64 +142,66 @@
 	--color-accent-900: 237 242 239;
 }
 
-* {
-	box-sizing: border-box;
-}
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
 
-html {
-	min-width: 320px;
-	scroll-behavior: smooth;
-}
+	html {
+		min-width: 320px;
+		scroll-behavior: smooth;
+	}
 
-body {
-	min-height: 100vh;
-	margin: 0;
-	background: var(--page);
-	color: var(--foreground-color);
-	font-family: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-	font-size: 15px;
-	line-height: 1.55;
-}
+	body {
+		min-height: 100vh;
+		margin: 0;
+		background: var(--page);
+		color: var(--foreground-color);
+		font-family: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+		font-size: 15px;
+		line-height: 1.55;
+	}
 
-button,
-input,
-select,
-textarea {
-	font: inherit;
-}
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
 
-button,
-a {
-	-webkit-tap-highlight-color: transparent;
-}
+	button,
+	a {
+		-webkit-tap-highlight-color: transparent;
+	}
 
-a {
-	color: inherit;
-}
+	a {
+		color: inherit;
+	}
 
-::selection {
-	background: var(--selected);
-}
+	::selection {
+		background: var(--selected);
+	}
 
-:focus-visible {
-	outline: 3px solid var(--brand-color);
-	outline-offset: 3px;
-}
+	:focus-visible {
+		outline: 3px solid var(--brand-color);
+		outline-offset: 3px;
+	}
 
-.skip-link {
-	position: fixed;
-	z-index: 100;
-	top: 8px;
-	left: 8px;
-	transform: translateY(-150%);
-	padding: 10px 14px;
-	border-radius: 4px;
-	background: var(--surface);
-	color: var(--foreground-color);
-}
+	.skip-link {
+		position: fixed;
+		z-index: 100;
+		top: 8px;
+		left: 8px;
+		transform: translateY(-150%);
+		padding: 10px 14px;
+		border-radius: 4px;
+		background: var(--surface);
+		color: var(--foreground-color);
+	}
 
-.skip-link:focus {
-	transform: translateY(0);
+	.skip-link:focus {
+		transform: translateY(0);
+	}
 }
 
 .site-nav {
